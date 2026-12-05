@@ -80,7 +80,7 @@
   }
 
   /* ---------- 狀態 ---------- */
-  var state = { data: null, filter: "all", opener: null };
+  var state = { data: null, filter: "all", opener: null, work: null };
 
   /* ---------- 網站文字 ---------- */
   function renderSite(site) {
@@ -369,6 +369,16 @@
     return el("span", { class: "card__placeholder", "aria-hidden": "true", text: label || "Preview" });
   }
 
+  // 標題「主名：說明」分成兩段；放不下一行時優先在「：」後換行，避免把詞切開
+  function titleParts(title) {
+    var i = title.indexOf("：");
+    if (i < 1 || i === title.length - 1) return [title];
+    return [
+      el("span", { class: "card__title-part", text: title.slice(0, i + 1) }),
+      el("span", { class: "card__title-part", text: title.slice(i + 1) })
+    ];
+  }
+
   function renderGrid() {
     var d = state.data;
     var grid = $("#grid");
@@ -409,7 +419,7 @@
             // 標籤放在類型旁邊，避免蓋住封面上的文字
             hasText(w.badge) ? el("span", { class: "card__badge", text: w.badge }) : null
           ]),
-          el("span", { class: "card__title", id: titleId, text: w.title }),
+          el("span", { class: "card__title", id: titleId }, titleParts(w.title)),
           hasText(w.summary) ? el("span", { class: "card__summary", text: w.summary }) : null,
           el("span", { class: "card__more", "aria-hidden": "true" }, ["查看作品詳情", el("span", { class: "card__arrow", text: "→" })])
         ])
@@ -533,7 +543,16 @@
       ]) : null
     ]));
 
-    state.opener = opener || null;
+    // 上一件／下一件切換：視窗已經開著，只換內容，不重做開啟轉場，也不改掉最初的來源按鈕
+    var isNav = !!(opts && opts.nav);
+    if (!isNav) state.opener = opener || null;
+    state.work = w;
+    updateNav();
+    if (isNav) {
+      $(".modal__panel", $("#modal")).scrollTop = 0;
+      state.shot = null;
+      return;
+    }
     var modal = $("#modal");
     var autoplay = !!(opts && opts.autoplay);
 
@@ -567,6 +586,39 @@
                              new Promise(function (r) { setTimeout(r, 250); })]);
       }
     });
+  }
+
+  /* ---------- 作品詳情：上一件／下一件（左右鍵、兩側箭頭、手機滑動；首尾相連） ---------- */
+  // 順序跟著目前的分類篩選；若這件作品不在篩選結果裡（例如從其他區塊開啟），就用全部作品
+  function navList() {
+    var shown = state.data.works.filter(function (w) { return state.filter === "all" || w.category === state.filter; });
+    return shown.indexOf(state.work) >= 0 ? shown : state.data.works;
+  }
+
+  function updateNav() {
+    var nav = $("#modal-nav");
+    if (!nav) return;
+    var list = navList(), n = list.length, i = list.indexOf(state.work);
+    nav.hidden = n < 2 || i < 0;
+    if (nav.hidden) return;
+    var prev = list[(i - 1 + n) % n], next = list[(i + 1) % n];
+    $("#modal-prev").setAttribute("aria-label", "上一件作品：" + prev.title);
+    $("#modal-next").setAttribute("aria-label", "下一件作品：" + next.title);
+    var count = $("#modal-count");
+    count.innerHTML = "";
+    count.appendChild(document.createTextNode(pad(i + 1) + " ／ " + pad(n)));
+    count.appendChild(el("span", { class: "sr-only", text: "：" + state.work.title }));
+  }
+
+  function stepWork(delta) {
+    if (!$("#modal").open) return;
+    var list = navList(), n = list.length;
+    if (n < 2) return;
+    var i = Math.max(0, list.indexOf(state.work));
+    openWork(list[(i + delta + n) % n], null, { nav: true });
+    // 用滑鼠點箭頭時，焦點留在箭頭；用鍵盤或滑動時，焦點回到關閉鈕，避免焦點掉在被換掉的內容裡
+    var a = document.activeElement;
+    if (!a || !a.closest || !a.closest("#modal-nav")) $("#modal-close").focus();
   }
 
   /* ---------- 視圖轉場（View Transition） ----------
@@ -635,6 +687,32 @@
   function setupModal() {
     var modal = $("#modal");
     $("#modal-close").addEventListener("click", closeModal);
+    // 上一件／下一件
+    $("#modal-prev").addEventListener("click", function () { stepWork(-1); });
+    $("#modal-next").addEventListener("click", function () { stepWork(1); });
+    // 左右鍵切換；正在影片、音訊、輸入欄位時，方向鍵留給它們使用
+    modal.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var t = e.target;
+      if (t && t.closest && t.closest("input, textarea, select, video, audio, iframe, [contenteditable='true']")) return;
+      e.preventDefault();
+      stepWork(e.key === "ArrowLeft" ? -1 : 1);
+    });
+    // 手機：在視窗內明顯地左右滑動就切換（影片、音訊上的滑動不算）
+    var swipe = null, panel = $(".modal__panel", modal);
+    panel.addEventListener("touchstart", function (e) {
+      var t = e.touches[0];
+      swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, target: e.target } : null;
+    }, { passive: true });
+    panel.addEventListener("touchend", function (e) {
+      var s = swipe; swipe = null;
+      if (!s || !e.changedTouches.length) return;
+      if (s.target.closest && s.target.closest("video, audio, iframe, input, textarea, select")) return;
+      var dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+      stepWork(dx < 0 ? 1 : -1);
+    }, { passive: true });
     // 點擊背景關閉
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     // Esc 關閉也走同一個轉場

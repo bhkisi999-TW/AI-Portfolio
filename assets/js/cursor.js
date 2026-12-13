@@ -66,10 +66,12 @@
     try { cv.showPopover(); } catch (e) {}
   }
   toTop();
-  var modal = document.getElementById("modal");
-  if (modal && window.MutationObserver) {
-    new MutationObserver(function () { toTop(); }).observe(modal, { attributes: true, attributeFilter: ["open"] });
-  }
+  ["modal", "lightbox"].forEach(function (id) {
+    var dlg = document.getElementById(id);
+    if (dlg && window.MutationObserver) {
+      new MutationObserver(function () { toTop(); }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+    }
+  });
 
   var mx = 0, my = 0, inside = false, hov = 0, hovTarget = 0, pressed = 0, pressTarget = 0;
   var typing = false, parts = [], running = false, last = 0;

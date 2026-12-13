@@ -483,5 +483,250 @@ window.PORTFOLIO_WORKS = [
     ],
     "links": [],
     "completedAt": "2026-11-30 ~ 2026-12-03"
+  },
+  {
+    "id": "goutie-ai-manager-experiment",
+    "title": "AI Agent 實作：AI 店長、錄製 Skill 與排程任務",
+    "category": "ai-agent",
+    "summary": "三種把工作交給 AI 的方式：交辦 AI 店長做策略實驗、示範一次讓它學成 Skill、設定排程每天自動執行。",
+    "description": "【AI 店長：交辦一段指令】12/07 在老師提供的鍋貼店遊戲專案上，我請 AI 店長從 Memory MCP 找回上次紀錄，再做五版新策略並實際玩一次。它回報最好的一版（第 8 版，v8）跑完五天遊戲日，結果與試算一致；只剩第 2 天紅茶缺貨。定價和宣傳費還沒測，所以只是目前最好的一版，不是最佳解。\n\n【錄製 Skill：示範一次】12/09 我錄了約 35 秒的扭蛋操作，由 Claude 整理出 /lucky-life-gacha-demo 的內容：設定在提到「扭蛋」時照流程測試 Lucky Life 狐狸小屋，並限定不輸入帳密、不發布、不上傳（尚未實測）。\n\n【排程任務：定時執行】12/09 的另一份作業：在 ChatGPT 的排程任務「AI 網頁設計｜進階設計與品質審查」，設定每天上午 10:00 提供三項進階知識。",
+    "badge": "課堂練習",
+    "notice": "遊戲專案與規則由老師提供，我完成的是課堂操作與交辦；策略數字來自 AI 店長的執行回報。",
+    "tools": [
+      "Claude Code",
+      "chrome-devtools MCP",
+      "Memory MCP",
+      "Claude 錄製 Skill",
+      "ChatGPT 排程任務"
+    ],
+    "coverImage": "works/goutie-ai-manager-experiment/cover.png",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/goutie-ai-manager-experiment/cover.png",
+        "alt": "流程圖：AI 店長策略實驗、錄製 Skill、排程任務",
+        "caption": "三種把工作交給 AI 的方式"
+      },
+      {
+        "type": "image",
+        "src": "works/goutie-ai-manager-experiment/store-manager.jpg",
+        "alt": "AI 店長回報瀏覽器驗證結果與尚未確認的事項",
+        "caption": "12/07　AI 店長的回報：做到什麼、還沒確認什麼"
+      },
+      {
+        "type": "image",
+        "src": "works/goutie-ai-manager-experiment/record-skill.jpg",
+        "alt": "lucky-life-gacha-demo Skill 的觸發條件、目標與限制",
+        "caption": "12/09　錄製示範後整理出的 Skill"
+      },
+      {
+        "type": "image",
+        "src": "works/goutie-ai-manager-experiment/schedule-task.jpg",
+        "alt": "排程任務設定：每天上午 10:00 重複執行",
+        "caption": "12/09　每天上午 10:00 的排程任務"
+      }
+    ],
+    "links": [],
+    "completedAt": "2026-12-07 ~ 2026-12-09"
+  },
+  {
+    "id": "lucky-life-before",
+    "title": "Lucky Life 專題前：人生扭蛋任務平台",
+    "category": "prototype-uiux",
+    "summary": "改版前的 Lucky Life：抽一顆扭蛋接一個小任務，完成回報後領幸運幣、換示範優惠。",
+    "description": "【想解決什麼】待辦清單容易讓人拖著不做。改成「抽一顆扭蛋、接一個今天就能完成的小任務」，做完領幸運幣，再換示範優惠。\n\n【我的角色】主視覺與扭蛋機頁面：創意發想、需求決策、成果驗收，並審核團隊的修改。視覺修改一律先做 2～4 個示意選項，選定後才改程式；任務頁與錢包頁由組員分工製作，再統一成同一套視覺。\n\n【入口與偏好】獨立的入口頁，按一下直接進入試玩（不需登入 LINE）；第一次使用先選興趣偏好：主題做成五張發光小卡，時間與推薦方式用水晶滑軌，儲存後就能抽第一顆扭蛋。\n\n【扭蛋機首頁】透明水晶扭蛋機、打字機主標題、每日簽到，以及抽取規則、試玩偏好、情境試玩三個視窗。\n\n【抽扭蛋動畫】扭蛋在球罩裡翻滾、轉鈕與三個齒輪轉動、扭蛋掉出彈跳、放大閃光後打開成任務卡，並加上金狐揭曉動畫；依普通、稀有、限定三種稀有度換扭蛋造型與光色。零件分開生圖再用程式組合，取代整台搖晃的做法。\n\n【任務流程】抽到任務 → 回報成果 → 確認提交 → 領取幸運幣。首次使用另有職涯情境練習與 5 分鐘報到提醒練習，完成後可在成果頁回看原文與完成日期。\n\n【任務、錢包與成果】我的任務看進度；幸運幣錢包兌換示範券，兌換與核銷前會再確認一次；我的成果累積能力紀錄與成長徽章。\n\n【視覺系統】深紫黑底配水晶切面格紋與稜光流線；卡片為切角水晶加彩虹細邊，依功能分色（金：簽到、紫：偏好、青：規則、粉：AI）；支援 3D 傾斜、按壓星星回饋，整站字級統一為 6 種。\n\n【手機版】同一套流程在手機上完整操作：扭蛋機維持大尺寸，底部導覽依頁面區分選中樣式。\n\n以上是 2026-12-06 前端大改前的版本。",
+    "badge": "課堂專題・虛構品牌",
+    "notice": "團隊專題，程式以組員製作的雛形為基礎，前端視覺與呈現由我主導。頁面中的公司、課程、點數與優惠券皆為示範，非官方合作；扭蛋機與角色等圖片以 AI 生成。截圖為事後開啟改版前版本拍攝，畫面上的日期是拍攝日。",
+    "tools": [
+      "Claude Code",
+      "ChatGPT",
+      "GitHub"
+    ],
+    "coverImage": "works/lucky-life-before/cover.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/first-page.jpg",
+        "alt": "改版前第一個畫面：扭蛋機與進入試玩按鈕",
+        "caption": "第一個畫面：扭蛋機入口"
+      },
+      {
+        "type": "video",
+        "src": "works/lucky-life-before/gacha.mp4",
+        "caption": "抽扭蛋動畫（桌面版）",
+        "poster": "works/lucky-life-before/gacha-poster.jpg"
+      },
+      {
+        "type": "video",
+        "src": "works/lucky-life-before/gacha-mobile.mp4",
+        "caption": "抽扭蛋動畫（手機版）",
+        "poster": "works/lucky-life-before/gacha-mobile-poster.jpg"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/prefs.jpg",
+        "alt": "興趣偏好設定",
+        "caption": "興趣偏好設定"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/rules.jpg",
+        "alt": "抽取與點數規則",
+        "caption": "抽取與點數規則"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/claim.jpg",
+        "alt": "任務完成，領取幸運幣",
+        "caption": "任務完成，領取幸運幣"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/missions.jpg",
+        "alt": "我的任務與成就徽章",
+        "caption": "我的任務與成就徽章"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/wallet.jpg",
+        "alt": "幸運幣錢包與示範優惠",
+        "caption": "幸運幣錢包與示範優惠"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-before/results.jpg",
+        "alt": "我的成果",
+        "caption": "我的成果"
+      }
+    ],
+    "links": [],
+    "completedAt": "2026-12-01 ~ 2026-12-06"
+  },
+  {
+    "id": "lucky-life-after",
+    "title": "Lucky Life 專題後：AI 行銷實戰練習平台",
+    "category": "product-demo",
+    "summary": "大改版：每次練習一件行銷工作，留下可重複使用的 AI Skill，累積收藏布置狐狸小屋。",
+    "description": "【為什麼大改】改版前是「抽一個生活小任務、領幸運幣換優惠」。改版後把目標收斂成一件事：讓行銷新人練一次真的工作，並留下看得到、下次還能用的成果。標語是「今天，練習一份工作」。\n\n【兩種身分】進站先選示範身分：學員做練習、交作品、抽收藏；培訓單位看班級成效與學員作品。不需登入，身分可隨時切換。\n\n【六個行銷技能】顧客回饋洞察、品牌社群文案、搜尋意圖內容簡報、UTM 追蹤連結、廣告週報、單一變因 A/B 測試。每個都有 15 分鐘與 30 分鐘版，先做短版，再補做長版。\n\n【AI 實戰工作台】四步走完：理解情境 → 組裝指令 → 執行與驗證 → 儲存 Skill。素材附原始 ID，要回頭查證 AI 有沒有數錯；漏填時在欄位旁直接提示。站內的 AI 是規則模擬，不是即時模型。\n\n【成果留得下來】提交後自動產生 AI Skill 卡，寫明角色、輸入、目標、規則、輸出、限制與驗算規則，可一鍵複製重複使用；「我的成果」回看作品、省時摘要與成果樹。\n\n【扭蛋當回饋】每練習 15 分鐘得到 1 次抽取，最多 12 次；12 件抽取收藏加 4 件固定解鎖，另有 15 個依真實紀錄點亮的徽章。\n\n【狐狸小屋】抽到的飾品分成穿戴、擺設、地毯、背景，點小圖就換上；穿上藍色披風後點一下狐狸，牠會跳起來（隱藏互動）。\n\n【培訓單位儀表板】節省工時、時間節省率、自動檢查通過率、已提交作品，全部由作品紀錄計算；工時是學員自報、尚未驗證，沒有資料就顯示「尚無資料」。\n\n【介面與手機版】深色側欄配淺色工作區，字級隨螢幕縮放；手機改為底部導覽，主要流程都能操作。\n\n【怎麼做的】我決定方向、版面與驗收標準；Claude Code 寫程式、跑測試並用 GitHub PR 合併，ChatGPT 生成飾品與場景圖片。",
+    "badge": "課堂專題・虛構品牌",
+    "notice": "團隊專題，前端由我主導完成改版。學員、公司與數字皆為示範資料，非官方合作；飾品與場景圖片以 AI 生成。",
+    "tools": [
+      "Claude Code",
+      "ChatGPT",
+      "GitHub"
+    ],
+    "coverImage": "works/lucky-life-after/cover.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/identity.jpg",
+        "alt": "第一個畫面：選擇身分（學員／培訓單位）",
+        "caption": "第一個畫面：選擇身分（學員／培訓單位）"
+      },
+      {
+        "type": "video",
+        "src": "works/lucky-life-after/gacha-fox.mp4",
+        "caption": "抽扭蛋到狐狸跳起",
+        "poster": "works/lucky-life-after/gacha-fox-poster.jpg"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/cover.jpg",
+        "alt": "學員首頁",
+        "caption": "學員首頁"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/scenario.jpg",
+        "alt": "工作情境與練習素材",
+        "caption": "工作情境與練習素材"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/workbench-start.jpg",
+        "alt": "AI 實戰工作台：第 1 步",
+        "caption": "AI 實戰工作台：第 1 步"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/skill-saved.jpg",
+        "alt": "儲存下來的 AI Skill",
+        "caption": "儲存下來的 AI Skill"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/cards.jpg",
+        "alt": "六張工作流程卡",
+        "caption": "六張工作流程卡"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/card.jpg",
+        "alt": "單張 AI Skill 卡",
+        "caption": "單張 AI Skill 卡"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/my-results.jpg",
+        "alt": "我的成果",
+        "caption": "我的成果"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/accessories.jpg",
+        "alt": "收藏飾品",
+        "caption": "收藏飾品"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/trainer-overview.jpg",
+        "alt": "培訓成效總覽（示範資料）",
+        "caption": "培訓成效總覽（示範資料）"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/trainer-works.jpg",
+        "alt": "培訓單位看學員作品",
+        "caption": "培訓單位看學員作品"
+      },
+      {
+        "type": "image",
+        "src": "works/lucky-life-after/mobile.jpg",
+        "alt": "手機版",
+        "caption": "手機版"
+      }
+    ],
+    "links": [
+      {
+        "label": "開啟 Lucky Life 網站",
+        "url": "https://bhkisi999-tw.github.io/Lucky-Life/"
+      }
+    ],
+    "completedAt": "2026-12-07 ~ 2026-12-10"
+  },
+  {
+    "id": "lucky-life-film",
+    "title": "Lucky Life 產品介紹片：60 秒",
+    "category": "short-video",
+    "summary": "職場 AI 技能培訓平台的 60 秒產品介紹片：企劃、文案、視覺風格、配音到驗收由我負責。",
+    "description": "我為職場 AI 技能培訓平台 Lucky Life 製作 60 秒產品介紹片（1920×1080、24 fps，繁體中文旁白與字幕），從企劃、文案、視覺風格、配音到驗收全程由我負責，並運用 AI（Claude Code 搭配 lemo-opuscar 影片工具）錄下網站操作、撰寫動畫程式與合成影片。\n\n【1｜錄製網站素材】我開出錄製清單（檔名、操作步驟、秒數、解析度），由 AI 用獨立的瀏覽器操作正式網站並錄影：學員首頁、實戰工作台、提交作品、扭蛋與狐狸換裝、培訓端儀表板與學員作品、單元 5 完整流程。之後依需要補拍，例如加入「點狐狸會跳動」的彩蛋。\n\n【2｜企劃與分鏡】主軸是一家傳統行銷公司的行銷部，被 Lucky Life 解救。比較單一旅程、新舊並排、倒數清單三種敘事後採用單一旅程：開場承諾 → 痛點 → 產品登場 → 單元 5 完整示範 → 作品留下與扭蛋 → 主張收尾。網站畫面只用真實錄影，不畫假介面；示範數據不入鏡，避免看起來像成效宣稱。\n\n【3｜改版：暗色科技 → 暖色手繪紙面】開場句從多個提案中選定「15 分鐘，練出自己的 AI 工作流」；看過多種風格示意圖後選「手繪圈選」。定下視覺規則：麥克筆代表解決，鉛筆代表問題。配色是奶油紙面、深咖啡文字、珊瑚橘重點。\n\n【4｜配音】我用 CapCut 文字朗讀生成旁白，兩種聲線交替：承諾與解決用 Hebo、痛點用菲菲，聲音換手就是劇情轉折。AI 量出每句實際秒數，再讓畫面與字幕對齊。\n\n【5｜動畫、配樂與合成】以程式繪製紙面、便利貼、麥克筆與轉場，把網站錄影嵌進圓角視窗；配樂與音效同樣由程式生成，以 120 BPM 對拍，旁白出現時音樂自動壓低，最後輸出影片與 .srt 字幕檔。\n\n【6｜看片與修改】看預覽後回饋再修改：圈選太像塗鴉就重畫；標示框切到文字，改做六種樣式比較，選定「實線框加脈衝」。\n\n【我負責的部分】產品訊息、敘事結構與開場文案；視覺風格與細節的挑選；素材錄製清單與分鏡；旁白配音生成；看片、修改與最終驗收。",
+    "badge": "課堂專題・虛構品牌",
+    "notice": "影片中的學員、公司與活動皆為虛構示範資料。旁白為 CapCut 合成語音。配樂取樣：Salamander Grand Piano V3，作者 Alexander Holm，CC BY 3.0（https://creativecommons.org/licenses/by/3.0/），經編曲合成使用；VS Chamber Orchestra CE、VCSL（CC0）。字型：Inter、Noto Sans TC、JetBrains Mono（SIL OFL 1.1）。Lucky Life 為團隊專題，本片由我製作；影片中的角色、扭蛋與飾品圖片以 AI 生成，非官方合作。",
+    "tools": [
+      "Claude Code",
+      "lemo-opuscar",
+      "CapCut"
+    ],
+    "coverImage": "works/lucky-life-film/cover.jpg",
+    "preview": [
+      {
+        "type": "video",
+        "src": "works/lucky-life-film/film.mp4",
+        "caption": "60 秒成品（暖色版）",
+        "poster": "works/lucky-life-film/cover.jpg"
+      }
+    ],
+    "links": [],
+    "completedAt": "2026-12-09"
   }
 ];

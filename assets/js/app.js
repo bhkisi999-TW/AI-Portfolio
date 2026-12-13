@@ -438,6 +438,13 @@
     return items;
   }
 
+  function openLightbox(src, alt) {
+    var box = $("#lightbox"), img = $("img", box);
+    img.src = src;
+    img.alt = alt;
+    box.showModal();
+  }
+
   function renderPreview(items, w) {
     if (!items.length) return null;
     var wrap = el("div", { class: "preview" });
@@ -447,23 +454,40 @@
       var label = hasText(it.alt) ? it.alt : w.title + " 預覽 " + (i + 1);
       var node;
       if (type === "image") {
-        // 所有圖片放進同尺寸的展示框，直式、橫式、方形都以相同大小呈現；點圖可開啟原尺寸
+        // 所有圖片放進同尺寸的展示框，直式、橫式、方形都以相同大小呈現；點圖在原地放大
         node = el("figure", { class: "preview__item preview__item--image", style: "margin:0" }, [
           el("a", { class: "preview__frame-img", href: it.src, target: "_blank", rel: "noopener",
-                    "aria-label": label + "（開啟原尺寸圖片，另開新視窗）" }, [
+                    "aria-label": label + "（放大圖片）" }, [
             // 以同一張圖模糊放大當背景，讓每一格都被完整填滿，視覺上尺寸一致
             el("span", { class: "preview__backdrop", "aria-hidden": "true",
                          style: "background-image:url(\"" + encodeURI(it.src).replace(/"/g, "%22") + "\")" }),
             el("img", { src: it.src, alt: label, loading: i === 0 ? "eager" : "lazy" }),
-            el("span", { class: "preview__zoom", "aria-hidden": "true", text: "原尺寸 ↗" })
+            el("span", { class: "preview__zoom", "aria-hidden": "true", text: "放大 ⤢" })
           ]), cap
         ]);
+        // 一般點擊在原地放大；按住 ⌘／Ctrl 仍可另開分頁
+        $("a", node).addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          openLightbox(it.src, label);
+        });
       } else if (type === "video") {
+        var video = el("video", { src: it.src, controls: true, preload: "metadata", playsinline: true,
+                                  poster: hasText(it.poster) ? it.poster : null, "aria-label": label });
+        // 畫面中央的播放鍵：讓訪客一眼看出這是影片；播放中隱藏，暫停或播完再出現
+        var big = el("button", { type: "button", class: "preview__play", "aria-label": "播放：" + label });
+        (function (v, btn) {
+          btn.addEventListener("click", function () {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+            v.focus();
+          });
+          v.addEventListener("play", function () { btn.hidden = true; });
+          v.addEventListener("pause", function () { btn.hidden = false; });
+          v.addEventListener("ended", function () { btn.hidden = false; });
+        })(video, big);
         node = el("figure", { class: "preview__item", style: "margin:0" }, [
-          el("div", { class: "preview__frame" }, [
-            el("video", { src: it.src, controls: true, preload: "metadata", playsinline: true,
-                          poster: hasText(it.poster) ? it.poster : null, "aria-label": label })
-          ]), cap
+          el("div", { class: "preview__frame" }, [video, big]), cap
         ]);
       } else if (type === "audio") {
         node = el("figure", { class: "preview__item preview__audio", style: "margin:0" }, [
@@ -687,6 +711,8 @@
   function setupModal() {
     var modal = $("#modal");
     $("#modal-close").addEventListener("click", closeModal);
+    // 放大圖：點任何地方或按 Esc 關閉，回到原本的作品詳情
+    $("#lightbox").addEventListener("click", function () { this.close(); });
     // 上一件／下一件
     $("#modal-prev").addEventListener("click", function () { stepWork(-1); });
     $("#modal-next").addEventListener("click", function () { stepWork(1); });

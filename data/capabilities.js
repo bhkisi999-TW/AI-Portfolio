@@ -142,15 +142,14 @@ window.PORTFOLIO_CAPABILITIES = [
     "title": "AI 工作流與自動化串接",
     "summary": "把多個 AI 步驟和日常工具串成流程，讓內容從產生到發布自動完成。",
     "points": [
-      "用 Google Opal 串接文案生成、圖片指令與出圖的多步驟工作流",
-      "用 Make 串連 Google 試算表、Facebook 粉專與 Gmail，自動發文並回寫狀態",
-      "用 VBA 一鍵產出報表，並用 Apps Script 觸發器每晚自動寄送缺料通知",
-      "用 n8n 串接 LINE、Google 試算表與 Gemini，做出缺料通知、自動發文與每日評論報告"
+      "用 Opal 與 Make 串接文案、圖片與 Facebook、Gmail，自動發文並回寫狀態",
+      "用 VBA 一鍵產出報表，Apps Script 每晚自動寄送缺料通知",
+      "用 n8n 串接 LINE、試算表與 Gemini，做出缺料通知與評論報告"
     ],
     "evidence": [
       { "work": "ai-social-auto-post", "note": "社群貼文自動發布" },
       { "work": "goutie-cloud-automation", "note": "VBA 巨集與缺料通知" },
-      { "work": "n8n-ops-automation", "note": "n8n 營運自動化與 LINE 個人助理" }
+      { "work": "n8n-ops-automation", "note": "n8n 與 LINE 助理" }
     ]
   },
   {
@@ -190,8 +189,8 @@ window.PORTFOLIO_CAPABILITIES = [
     "summary": "用 AI 人設模擬使用者找出卡點，依證據決定改不改，再用原型驗證。",
     "points": [
       "三位 AI 人設依任務操作，整理出 14 個卡點，只記錄行為證據",
-      "逐條審核改善建議：採用 4、修改 8、不採用 2，並寫下理由",
-      "用 Figma Make 生成可互動原型，二次重測 20 項並標註未測到的部分"
+      "逐條審核建議：採用 4、修改 8、不採用 2，並寫下理由",
+      "用 Figma Make 做出可互動原型，二次重測 20 項並標註未測到的部分"
     ],
     "evidence": [
       { "work": "ux-persona-usability-testing", "note": "排班系統卡點紀錄與原型" }
@@ -203,9 +202,9 @@ window.PORTFOLIO_CAPABILITIES = [
     "title": "AI 工作流設計與 PRD 規格",
     "summary": "把選定的方案畫成工作流，再寫成工程師能依循的規格文件。",
     "points": [
-      "用泳道圖畫出 5 個角色的 AI 工作流，從初版補到完成版 v4.0，包含例外路徑",
+      "用泳道圖畫出 5 個角色的 AI 工作流，補到完成版 v4.0，含例外路徑",
       "區分哪些步驟交給 AI、哪些交給固定規則檢查",
-      "整理 10 項功能、9 個驗收情境的 PRD，並把 18 項未決定的事項標為待確認"
+      "整理含 10 項功能、9 個驗收情境的 PRD，18 項未決事項標為待確認"
     ],
     "evidence": [
       { "work": "baihai-ai-workflow-prd", "note": "泳道圖與 PRD v0.1" }
@@ -231,10 +230,9 @@ window.PORTFOLIO_CAPABILITIES = [
     "title": "AI 協作開發與網站部署",
     "summary": "用自然語言請 AI 寫出網站，發布到網路上，並串接資料保存。",
     "points": [
-      "用 Claude Code 依老師規格生成初版，再重新設計視覺與 UI/UX、串接訂單；圖片用 ChatGPT 生成",
-      "用 GitHub Pages 發布成公開網址，並做成可加入手機主畫面的 PWA",
-      "購物車結帳經 Google Apps Script 寫入試算表，並在試算表核對訂單真的寫入",
-      "用 Git 版本、自動檢查與 Diff 驗收 AI 的修改，並把訂單改接到 Supabase 資料庫"
+      "用 Claude Code 依老師規格生成網站，並重新設計 UI/UX、串接訂單",
+      "用 GitHub Pages 發布成公開網址，做成可加入手機主畫面的 PWA",
+      "訂單經 Apps Script 寫入試算表，後改接 Supabase；用 Git 與 Diff 驗收 AI 的修改"
     ],
     "evidence": [
       { "work": "potstickers-ai-coding-site", "note": "一煎鍾情展示網站" },

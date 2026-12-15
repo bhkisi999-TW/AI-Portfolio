@@ -143,12 +143,19 @@
       .map(function (s) { return { s: s, ev: validEvidence(s.evidence, works) }; })
       .filter(function (x) { return x.ev.length && hasText(x.s.title); });
 
-    skills.forEach(function (x, i) {
+    var FEATURED = ["workflow-automation", "cloud-dashboard", "agent-integration"];
+    var featEl = $("#skill-feature"), featHead = $("#feature-head");
+    featEl.innerHTML = "";
+    var featured = FEATURED.map(function (id) { return skills.filter(function (x) { return x.s.id === id; })[0]; }).filter(Boolean);
+    var rest = skills.filter(function (x) { return featured.indexOf(x) < 0; });
+    featEl.hidden = featHead.hidden = featured.length === 0;
+    featured.concat(rest).forEach(function (x, k) {
+      var isFeat = k < featured.length, i = isFeat ? k : k - featured.length;
       var s = x.s;
       var points = (Array.isArray(s.points) ? s.points : []).filter(hasText);
-      listEl.appendChild(el("li", { class: "skill" }, [
+      (isFeat ? featEl : listEl).appendChild(el("li", { class: isFeat ? "skill skill--holo" : "skill" }, [
         el("div", { class: "skill__top" }, [
-          el("span", { class: "skill__num", text: pad(i + 1) }),
+          el("span", { class: "skill__num", text: (isFeat ? "精選 " : "") + pad(i + 1) }),
           icon(s.icon)
         ]),
         el("h3", { class: "skill__title", text: s.title }),

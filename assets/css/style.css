@@ -843,3 +843,89 @@ html.vt-run .modal[open] { animation: none; }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox img { max-width: 96vw; max-height: 92vh; max-height: 92dvh; object-fit: contain; }
 .lightbox__close { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; font-size: 18px; color: var(--text); background: rgba(10,17,30,.8); border: 1px solid var(--line-strong); cursor: pointer; }
+
+/* ==========================================================
+   全息光彩卡片（精選能力卡，.skill--holo）
+   做法：沿用其他卡片的玻璃質感，底色改成冷銀石墨；全息只出現在「邊框光環」與一層很淡的光暈，
+   文字底下沒有任何紋路。用漸層、遮罩、混合模式「近似」全息箔，不是真實光學繞射。
+   可調整的變數（寫在 .skill--holo 上，或 :root 全站套用）：
+     --holo-intensity   全息光澤強度     0 = 無，1 = 預設，1.5 = 明顯
+     --holo-saturation  彩虹色彩飽和度   0 = 銀白，0.85 = 預設，1 = 鮮豔
+     --holo-density     （保留，目前不使用；文字底下不放任何顆粒或紋路）
+     --holo-sensitivity 光線移動靈敏度   0 = 不隨指標，1 = 預設，2 = 加倍
+   ========================================================== */
+.skill-grid--feature { margin-bottom: 28px; }
+.feature-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+.feature-head__tag { font-size: 14px; font-weight: 700; letter-spacing: .2em; color: #e8edf4; }
+.feature-head__en { font-family: var(--font-accent); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--text-3); }
+
+.skill-grid--feature > li.skill--holo {
+  --tint: 112, 92, 156; --tint-dk: 11, 8, 22; --tint-lt: #d9d0ee; --tint-sub: #b9b0d2;
+  --holo-intensity: .7; --holo-saturation: .85; --holo-density: 4; --holo-sensitivity: 1;
+  --hx: .3; --hy: .2; --ho: 0;
+  position: relative; isolation: isolate; overflow: hidden; touch-action: pan-y;
+  border: 1px solid rgba(160, 140, 205, .28);
+}
+.skill-grid--feature > li.skill--holo > * { position: relative; z-index: 2; }
+
+/* 邊框光環：1.5px 的彩虹細線，色相隨指標位置轉動；靜止時就看得到，指標進來更亮 */
+.skill-grid--feature > li.skill--holo::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  padding: 1.5px; --s: calc(var(--holo-saturation) * 100%);
+  background: conic-gradient(from calc(var(--hx) * 360deg * var(--holo-sensitivity)) at 50% 50%,
+    hsl(285 var(--s) 76%), hsl(205 var(--s) 74%), hsl(160 var(--s) 70%),
+    hsl(48 var(--s) 76%), hsl(8 var(--s) 74%), hsl(330 var(--s) 76%), hsl(285 var(--s) 76%));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: calc(var(--holo-intensity) * (.82 + .14 * var(--ho)));
+  transition: opacity .35s ease;
+}
+/* 全息箔：整張卡一層平滑的彩虹金屬光（沒有紋路），位置隨指標漂移；外加一條隨指標掃過的淡色光帶（不是白點） */
+.skill-grid--feature > li.skill--holo::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  --s: calc(var(--holo-saturation) * 100%);
+  background:
+    linear-gradient(115deg, rgba(0,0,0,0) 38%, hsl(200 calc(var(--s) * .5) 86% / .16) 48%, hsl(50 calc(var(--s) * .5) 88% / .12) 52%, rgba(0,0,0,0) 62%) 0 0 / 320% 100%,
+    linear-gradient(115deg, rgba(0,0,0,0) 6%,
+      hsl(285 var(--s) 72% / .34) 22%, hsl(205 var(--s) 74% / .38) 36%,
+      hsl(160 var(--s) 70% / .16) 48%, hsl(48 var(--s) 76% / .18) 60%,
+      hsl(8 var(--s) 72% / .32) 72%, hsl(330 var(--s) 72% / .26) 82%, rgba(0,0,0,0) 94%) 0 0 / 230% 230%;
+  background-position: calc(var(--hx) * 100% * var(--holo-sensitivity)) 0,
+    calc(100% - var(--hx) * 100% * var(--holo-sensitivity)) calc(var(--hy) * 70% * var(--holo-sensitivity));
+  mix-blend-mode: screen;
+  opacity: calc(var(--holo-intensity) * (.72 + .18 * var(--ho)));
+  transition: opacity .35s ease;
+}
+.skill-grid--feature > li.skill--holo:hover { border-color: rgba(220, 230, 244, .5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-grid--feature > li.skill--holo::before, .skill-grid--feature > li.skill--holo::after { transition: none; }
+}
+
+/* 精選卡的「出處」按鈕：半透明、邊線柔和，融進卡片，不要變成黑色方塊 */
+.skill-grid--feature > li.skill--holo .evidence {
+  background: rgba(150, 130, 195, .12);
+  border-color: transparent;
+  color: #e3e9f2;
+}
+.skill-grid--feature > li.skill--holo .evidence:hover {
+  background: rgba(175, 155, 220, .22);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* 能力方向卡（精選下面那 12 張）的顏色順序：琥珀金 → 珊瑚橘 → 霧玫瑰 → 紫羅蘭
+   （精選那排是紫色，所以第一排不能接粉紅或紫，避免顏色太像；只影響能力方向卡，作品卡不變） */
+#skill-list.skill-grid > li:nth-child(12n+1),
+#skill-list.skill-grid > li:nth-child(12n+2),
+#skill-list.skill-grid > li:nth-child(12n+3) { --tint: 204, 148, 62;   --tint-dk: 49, 44, 34;   --tint-lt: #f4d08f;   --tint-sub: #f3e2bf; }
+#skill-list.skill-grid > li:nth-child(12n+4),
+#skill-list.skill-grid > li:nth-child(12n+5),
+#skill-list.skill-grid > li:nth-child(12n+6) { --tint: 226, 120, 92;   --tint-dk: 53, 38, 40;   --tint-lt: #ffc3ae;   --tint-sub: #ffd9cc; }
+#skill-list.skill-grid > li:nth-child(12n+7),
+#skill-list.skill-grid > li:nth-child(12n+8),
+#skill-list.skill-grid > li:nth-child(12n+9) { --tint: 192, 98, 128;   --tint-dk: 46, 34, 48;   --tint-lt: #f6b9cb;   --tint-sub: #f4d3dd; }
+#skill-list.skill-grid > li:nth-child(12n+10),
+#skill-list.skill-grid > li:nth-child(12n+11),
+#skill-list.skill-grid > li:nth-child(12n+12) { --tint: 118, 92, 210;   --tint-dk: 32, 32, 64;   --tint-lt: #c9bbff;   --tint-sub: #ddd5ff; }

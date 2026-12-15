@@ -489,7 +489,6 @@ button.feature__info:hover .feature__more, button.feature__info:focus-visible .f
   .modal__panel { max-height: 100dvh; height: 100%; }
 }
 @media (max-width: 560px) {
-  .topbar__cta { display: none; }
   .topbar__nav { gap: 16px; }
   .logo__text { font-size: 13px; }
   .hero__actions .btn { flex: 1 1 auto; }
@@ -717,22 +716,41 @@ html.cursor-on.cursor-typing, html.cursor-on.cursor-typing * { cursor: text !imp
 .hero__inner--about { position: relative; }
 .about-bolt { position: absolute; z-index: 3; pointer-events: none; }
 
-/* ---------- 導覽列按鈕：細框＋圖示，讓人一眼看出可以點；目前所在區塊會亮起 ---------- */
-.topbar__nav { gap: 10px; }
+/* ---------- 導覽列：捲過首頁按鈕後才浮現；切角按鈕＋漸層淡出底板，和電路板連成一體 ---------- */
+.topbar {
+  --nv-line: #3b7f86; --nv-fill: #0d1b29;
+  position: fixed; top: 0; left: 0; right: 0; border-bottom: 0; padding-bottom: 10px;
+  /* 上深下透：沒有硬邊，電路板自然接上來 */
+  background: linear-gradient(180deg, rgba(10, 17, 30, .96) 0%, rgba(10, 17, 30, .7) 55%, rgba(10, 17, 30, 0) 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none;
+  transform: translateY(-100%); opacity: 0; visibility: hidden;
+  transition: transform .32s var(--ease), opacity .32s var(--ease), visibility 0s .32s;
+}
+.topbar.is-visible { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.topbar__inner { height: 60px; }
+.topbar__nav { gap: 14px; }
+.nv { position: relative; display: inline-flex; pointer-events: auto; }
+.nv--logo { margin-right: auto; }
 .topbar__nav a:not([hidden]), .logo {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(140, 200, 225, .05);
-  color: var(--text); white-space: nowrap; transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px;
+  background: var(--nv-line); color: var(--text); white-space: nowrap; letter-spacing: .03em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: color .2s, background .2s;
+}
+.topbar__nav a:not([hidden])::before, .logo::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--nv-fill);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); transition: background .2s;
 }
 .topbar__nav a::after { content: none; }
 .topbar__icon { width: 17px; height: 17px; flex: none; color: var(--teal); }
-.topbar__icon path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.topbar__icon path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }
 .logo__home { display: none; }
-.topbar__nav a[aria-current] { border-color: var(--teal); color: var(--teal); box-shadow: inset 0 -2px var(--teal); }
+.topbar__nav a[aria-current] { background: var(--teal); color: var(--teal); }
 @media (hover: hover) {
-  .topbar__nav a:hover, .logo:hover { border-color: var(--teal); color: var(--teal); background: rgba(129, 216, 208, .1); box-shadow: 0 0 16px rgba(129, 216, 208, .2); }
-  .topbar__nav a[aria-current]:hover { box-shadow: inset 0 -2px var(--teal), 0 0 16px rgba(129, 216, 208, .2); }
+  .topbar__nav a:hover, .logo:hover { background: var(--teal); color: var(--teal); }
+  .topbar__nav a:hover::before, .logo:hover::before { background: #10303a; }
 }
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
 @media (max-width: 720px) {
   .topbar__inner { gap: 8px; }
   .topbar__nav { gap: 8px; }
@@ -746,7 +764,7 @@ html.cursor-on.cursor-typing, html.cursor-on.cursor-typing * { cursor: text !imp
 .topbar__nav a, .logo, .btn, .chip, .evidence, .modal__close, .card, .cap-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .is-pressed { filter: brightness(1.22); }
 .card.is-pressed, .cap-btn.is-pressed { filter: brightness(1.1); }
-.topbar__nav a.is-pressed, .logo.is-pressed { border-color: var(--teal); color: var(--teal); }
+.topbar__nav a.is-pressed, .logo.is-pressed { background: var(--teal); color: var(--teal); }
 .press-fx { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; }
 .press-fx--hit::before { content: ""; position: absolute; inset: -10px; }
 .is-pressed > .press-fx--hit { pointer-events: auto; }

@@ -245,7 +245,7 @@ window.PORTFOLIO_CAPABILITIES = [
 
 /*
  * 「從需求到檢核的規劃流程」區塊已於 2026-11-08 移除（內容與上方能力卡重複）。
- * 原始資料備份在 _舊版備份/method-20261108/capabilities.js，
+ * 原始資料備份在 _本機資料/_舊版備份/method-20261108/capabilities.js，
  * 要加回來時，把那段 window.PORTFOLIO_METHOD = {...} 貼回這裡即可。
  */
 window.PORTFOLIO_METHOD = null;

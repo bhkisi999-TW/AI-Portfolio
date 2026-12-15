@@ -2,7 +2,7 @@
  * 1. 按壓回饋：按下按鈕會微微內縮、變亮，並從按下的位置散出一圈光；放開後彈回。
  *    - 滑鼠、觸控、鍵盤（Enter／空白鍵）都有效；大張卡片只有光圈與變亮，不內縮。
  *    - 手機滑動頁面時不會誤觸發；開啟「減少動態效果」時只變亮，不縮放、不散光。
- * 2. 導覽列標示目前所在的區塊（aria-current）。
+ * 2. 導覽列標示目前所在的區塊（aria-current）；捲過首頁的按鈕後導覽列才浮現。
  */
 (function () {
   "use strict";
@@ -76,8 +76,13 @@
   // ---------- 導覽列：目前所在區塊 ----------
   var links = [].slice.call(document.querySelectorAll(".topbar__nav a[href^='#']"));
   var raf = 0;
+  var bar = document.querySelector(".topbar"), heroBtns = document.querySelector(".hero__actions");
   function spy() {
     raf = 0;
+    if (bar) {
+      var hb = heroBtns && heroBtns.getBoundingClientRect();
+      bar.classList.toggle("is-visible", hb ? (hb.bottom < 0 || (hb.height === 0 && scrollY > 0)) : scrollY > 400);
+    }
     var line = innerHeight * .4, now = null;
     var bottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     links.forEach(function (a) {

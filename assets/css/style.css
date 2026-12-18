@@ -929,3 +929,10 @@ html.vt-run .modal[open] { animation: none; }
 #skill-list.skill-grid > li:nth-child(12n+10),
 #skill-list.skill-grid > li:nth-child(12n+11),
 #skill-list.skill-grid > li:nth-child(12n+12) { --tint: 118, 92, 210;   --tint-dk: 32, 32, 64;   --tint-lt: #c9bbff;   --tint-sub: #ddd5ff; }
+
+/* ---------- 首頁主標題：液態鉻金屬（由 assets/js/liquid-title.js 繪製） ---------- */
+/* 原本的 H1 文字還在（SEO、讀屏、選取不變），只是視覺上由畫布蓋過去 */
+.hero__title.is-liquid { position: relative; color: transparent; }
+.hero__title .liquid-canvas { position: absolute; pointer-events: none; }
+/* 不支援 WebGL 時的備援：靜態銀色金屬 */
+.hero__title.is-metal { background: linear-gradient(180deg, #f4f8ff 0%, #aeb9c8 48%, #e9f0fa 52%, #7f8ca0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }

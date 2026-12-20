@@ -1,78 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<script>document.documentElement.className="js"</script>
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI／UX 作品精選</title>
-<style>
-  :root{--bg:#060c18;--card:#0e1829;--line:#22344f;--teal:#2dd4c4;--gold:#e2b45f;--text:#e8eef7;--mute:#93a4bd}
-  *{box-sizing:border-box;margin:0}
-  body{background:radial-gradient(1200px 600px at 20% -10%,#12264a55,transparent),var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;line-height:1.65}
-  .wrap{max-width:1160px;margin:0 auto;padding:56px 24px 72px}
-  .stamp{display:inline-block;font-size:12px;color:#ff9a6b;border:1px dashed #ff9a6b;padding:2px 10px;border-radius:99px;margin-bottom:20px}
-  h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:.02em;line-height:1.25}
-  h1 span{background:linear-gradient(90deg,var(--teal),#9af0e6,var(--gold),var(--teal));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
-  @keyframes flow{to{background-position:300% 0}}
-  .lead{margin-top:14px;color:var(--mute);max-width:680px;font-size:16px}
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
-  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .15s ease-out;transform-style:preserve-3d;will-change:transform}
-  .card:hover{border-color:var(--teal);box-shadow:0 18px 50px -18px #2dd4c455}
-  .card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#2dd4c422,transparent 60%)}
-  .card:hover::before{opacity:1}
-  .js .card{opacity:0;translate:0 34px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s,transform .15s ease-out;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s,0s}
-  .js .card.in{opacity:1;translate:0 0}
-  .thumb{aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
-  .thumb img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 0);display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),object-position 1.6s ease}
-  .card:hover .thumb img{transform:scale(1.06);object-position:var(--oph,50% 22%)}
-  .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
-  .tag{padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-  .tag.t{color:var(--gold);border-color:#e2b45f66}
-  h2{font-size:20px;line-height:1.35}
-  p.d{color:#c4d0e2;font-size:15px}
-  .uih h3{font-size:13px;color:var(--teal);letter-spacing:.08em;margin-bottom:4px}
-  .uih ul{padding-left:18px;font-size:14px;color:#c4d0e2;display:grid;gap:3px}
-  .uih li::marker{color:var(--teal)}
-  .meta{font-size:14px;color:#c4d0e2;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
-  .meta b{display:block;font-size:12px;color:var(--gold);font-weight:500;letter-spacing:.06em}
-  .small{font-size:12.5px;color:var(--mute)}
-  .btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
-  .btn{position:relative;overflow:hidden;color:#04201d;background:var(--teal);font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;text-decoration:none;transition:transform .15s,box-shadow .2s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--teal)}
-  .btn:active{transform:scale(.96)}
-  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);transition:left .6s}
-  .btn:hover::after{left:130%}
-  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
-  .note{margin-top:36px;font-size:13px;color:var(--mute)}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:36px 16px 56px}}
-  .aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
-  .aurora i:nth-child(1){width:520px;height:520px;background:#2dd4c4;left:-120px;top:-100px}
-  .aurora i:nth-child(2){width:460px;height:460px;background:#3b5bdb;right:-120px;top:25%;animation-duration:28s}
-  .aurora i:nth-child(3){width:380px;height:380px;background:#e2b45f;left:35%;bottom:-160px;opacity:.16;animation-duration:25s}
-  @keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
-  .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--gold));z-index:10}
-  .js .hero>*{opacity:0;translate:0 18px;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
-  .js .hero>*:nth-child(2){animation-delay:.1s}.js .hero>*:nth-child(3){animation-delay:.2s}
-  @keyframes up{to{opacity:1;translate:0 0}}
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .js .card,.js .hero>*{opacity:1;translate:0 0}
-    .card{transform:none!important}.aurora{display:none}.progress{display:none}
-  }
-</style>
-</head>
+
+<link rel="stylesheet" href="orbit/style.css"><script defer src="orbit/app.js"></script></head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="progress" id="bar"></div>
-<div class="wrap">
-  <div class="hero"><h1>UI／UX 設計作品<span>精選</span></h1>
-  <p class="lead">6 個可直接操作的網頁作品，涵蓋品牌網站、互動體驗、資料儀表板與內部工具。每個作品附上設計重點、我的負責範圍，以及 AI 的使用方式。</p></div>
+<main id="space">
+<header><b><svg width="42" height="36" viewBox="0 0 44 36" fill="none" aria-hidden="true"><circle cx="22" cy="18" r="13" fill="currentColor"/><ellipse cx="22" cy="18" rx="22" ry="6" transform="rotate(-30 22 18)" stroke="currentColor" stroke-width="2"/><path d="M5 28Q20 26 39 8" stroke="var(--ink)" stroke-width="2"/></svg>BoYi Hong</b>
+<details><summary>作品索引 <i></i></summary><nav><a href="#work0"><span>一煎鍾情</span></a>
+<a href="#work1"><span>Lucky Life 人生扭蛋（第一階段）</span></a>
+<a href="#work2"><span>Lucky Life（第二階段）</span></a>
+<a href="#work3"><span>銷售與庫存儀表板</span></a>
+<a href="#work4"><span>鍋貼排班系統</span></a>
+<a href="#work5"><span>AI 實戰作品集</span></a>
+<p class="lead">6 個可直接操作的網頁作品，涵蓋品牌網站、互動體驗、資料儀表板與內部工具。每個作品附上設計重點、我的負責範圍，以及 AI 的使用方式。</p></nav></details></header>
+<div class="title"><strong>✦　UI／UX 設計作品精選　✦</strong><h1 lang="en">Portfolio</h1></div>
+<svg class="rings" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="white" stroke-opacity=".52"><ellipse cx="600" cy="250" rx="540" ry="166" transform="rotate(-10 600 250)"/><ellipse cx="600" cy="250" rx="535" ry="180" transform="rotate(12 600 250)" stroke-dasharray="3 6"/></g><g fill="white"><circle cx="126" cy="411" r="5"/><circle cx="909" cy="60" r="4"/><circle cx="333" cy="149" r="4"/></g></svg>
+<div class="stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+<div class="cat" aria-hidden="true"><img src="orbit/cat.webp" alt="" fetchpriority="high"><i></i><i></i><div class="pose"><img alt=""><i></i><i></i></div></div>
+<nav class="worlds" aria-label="作品星球"><a href="#work0"><img src="orbit/0.webp" alt=""><span>一煎鍾情</span></a>
+<a href="#work1"><img src="orbit/1.webp" alt=""><span>Lucky Life 人生扭蛋（第一階段）</span></a>
+<a href="#work2"><img src="orbit/2.webp" alt=""><span>Lucky Life（第二階段）</span></a>
+<a href="#work3"><img src="orbit/3.webp" alt=""><span>銷售與庫存儀表板</span></a>
+<a href="#work4"><img src="orbit/4.webp" alt=""><span>鍋貼排班系統</span></a>
+<a href="#work5"><img src="orbit/5.webp" alt=""><span>AI 實戰作品集</span></a>
+</nav>
+<div class="controls"><span>↔　移動游標，探索六個世界</span><a href="#work0">探索作品　↓</a><span>點選星球，前往作品　✧</span></div>
+</main>
+<div class="wrap world5" id="works">
   <div class="grid">
-    <article class="card">
-      <div class="thumb" style="--op:0% 50%;--oph:0% 50%"><img src="img/pot.jpg" alt="一煎鍾情 畫面" loading="lazy"></div>
+    <article id="work0" tabindex="-1" class="project world0">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/0.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽一煎鍾情 畫面"><img src="img/pot.jpg" alt="一煎鍾情 畫面" width="1200" height="638" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">品牌網站</span></div>
         <h2>一煎鍾情</h2>
@@ -83,8 +44,8 @@
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Potstickers/" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
     </article>
-    <article class="card">
-      <div class="thumb"><img src="img/v1.jpg" alt="Lucky Life 人生扭蛋（第一階段） 畫面" loading="lazy"></div>
+    <article id="work1" tabindex="-1" class="project world1">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/1.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽Lucky Life 人生扭蛋（第一階段） 畫面"><img src="img/v1.jpg" alt="Lucky Life 人生扭蛋（第一階段） 畫面" width="1200" height="843" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">互動體驗</span><span class="tag">團隊專題</span></div>
         <h2>Lucky Life 人生扭蛋（第一階段）</h2>
@@ -95,8 +56,8 @@
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V1/#home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
     </article>
-    <article class="card">
-      <div class="thumb"><img src="img/v2.jpg" alt="Lucky Life（第二階段） 畫面" loading="lazy"></div>
+    <article id="work2" tabindex="-1" class="project world2">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/2.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽Lucky Life（第二階段） 畫面"><img src="img/v2.jpg" alt="Lucky Life（第二階段） 畫面" width="1200" height="843" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">互動體驗</span><span class="tag">團隊專題</span></div>
         <h2>Lucky Life（第二階段）</h2>
@@ -107,8 +68,8 @@
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V2/#student-home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
     </article>
-    <article class="card">
-      <div class="thumb"><img src="img/sales.jpg" alt="銷售與庫存儀表板 畫面" loading="lazy"></div>
+    <article id="work3" tabindex="-1" class="project world3">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/3.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽銷售與庫存儀表板 畫面"><img src="img/sales.jpg" alt="銷售與庫存儀表板 畫面" width="1200" height="1362" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">資料儀表板</span></div>
         <h2>銷售與庫存儀表板</h2>
@@ -119,8 +80,8 @@
         <div class="btns"><a class="btn" href="dashboard.html">開啟作品 →</a></div>
       </div>
     </article>
-    <article class="card">
-      <div class="thumb"><img src="img/shift.jpg" alt="鍋貼排班系統 畫面" loading="lazy"></div>
+    <article id="work4" tabindex="-1" class="project world4">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/4.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽鍋貼排班系統 畫面"><img src="img/shift.jpg" alt="鍋貼排班系統 畫面" width="800" height="680" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">內部工具</span></div>
         <h2>鍋貼排班系統</h2>
@@ -131,8 +92,8 @@
         <div class="btns"><a class="btn" href="shift.html">開啟作品 →</a></div>
       </div>
     </article>
-    <article class="card">
-      <div class="thumb"><img src="img/portfolio.jpg" alt="AI 實戰作品集 畫面" loading="lazy"></div>
+    <article id="work5" tabindex="-1" class="project world5">
+      <div class="visual"><span class="orbit-track"><span class="orb"><img class="planet" src="orbit/5.webp" alt="" loading="lazy"></span></span><button type="button" class="screen" aria-haspopup="dialog" aria-label="預覽AI 實戰作品集 畫面"><img src="img/portfolio.jpg" alt="AI 實戰作品集 畫面" width="590" height="1200" loading="lazy"></button></div>
       <div class="body">
         <div class="tags"><span class="tag t">個人作品集</span></div>
         <h2>AI 實戰作品集</h2>
@@ -144,29 +105,18 @@
       </div>
     </article>
   </div>
-  <p class="note">所有作品皆為課堂或專題練習，店名、人物與數據為虛構或示範資料。</p>
+  <footer><p class="note">所有作品皆為課堂或專題練習，店名、人物與數據為虛構或示範資料。</p></footer>
 </div>
-<script>
-(function(){
-  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cards=[].slice.call(document.querySelectorAll(".card"));
-  cards.forEach(function(c,i){c.style.setProperty("--i",i%3)});
-  if(rm||!("IntersectionObserver" in window)){cards.forEach(function(c){c.classList.add("in")});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
-  cards.forEach(function(c){io.observe(c)});
-  var bar=document.getElementById("bar");
-  addEventListener("scroll",function(){var h=document.documentElement;bar.style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"},{passive:true});
-  if(matchMedia("(hover:hover)").matches){
-    cards.forEach(function(c){
-      c.addEventListener("pointermove",function(ev){
-        var r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-        c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
-        c.style.transform="perspective(1000px) rotateX("+((.5-y)*5)+"deg) rotateY("+((x-.5)*6)+"deg) translateY(-6px)";
-      });
-      c.addEventListener("pointerleave",function(){c.style.transform=""});
-    });
-  }
-})();
-</script>
+
+<a class="back" href="#space" aria-label="回到星球導覽">↑</a>
+<dialog class="preview" aria-labelledby="preview-name">
+  <div class="preview-bar">
+    <strong id="preview-name"></strong>
+    <form method="dialog"><button type="submit" autofocus aria-label="關閉預覽">×</button></form>
+  </div>
+  <div class="preview-scroll" tabindex="0" role="region" aria-label="作品截圖">
+    <button class="preview-zoom" type="button" aria-label="放大截圖" aria-pressed="false"><img alt=""></button>
+  </div>
+</dialog>
 </body>
 </html>

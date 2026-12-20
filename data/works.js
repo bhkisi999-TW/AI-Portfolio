@@ -599,7 +599,12 @@ window.PORTFOLIO_WORKS = [
         "caption": "我的成果"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "開啟 Lucky Life 第一階段網站",
+        "url": "https://bhkisi999-tw.github.io/Lucky-Life-V1/"
+      }
+    ],
     "completedAt": "2026-12-01 ~ 2026-12-06"
   },
   {
@@ -699,7 +704,7 @@ window.PORTFOLIO_WORKS = [
     "links": [
       {
         "label": "開啟 Lucky Life 網站",
-        "url": "https://bhkisi999-tw.github.io/Lucky-Life/"
+        "url": "https://bhkisi999-tw.github.io/Lucky-Life-V2/"
       }
     ],
     "completedAt": "2026-12-07 ~ 2026-12-10"

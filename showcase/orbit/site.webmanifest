@@ -1,0 +1,11 @@
+{
+  "name": "BoYi Hong｜UI／UX 設計作品精選",
+  "short_name": "BoYi Hong",
+  "start_url": "../",
+  "scope": "../",
+  "display": "browser",
+  "icons": [
+    {"src":"paw-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"paw-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

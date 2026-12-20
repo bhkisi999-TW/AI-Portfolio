@@ -57,6 +57,7 @@ details a:hover{background:#edf1ff}
  #space{height:max(780px,100svh)}
  header{top:2%;left:5%;right:5%}
  header b{font-size:22px}
+ header b img{width:36px;height:36px}
  summary{font-size:13px;padding:6px 13px}
  .title{top:10%}
  .title h1{font-size:min(20vw,10.5svh)}
@@ -194,7 +195,7 @@ footer{padding:0 7vw 28px;text-align:center}
 }
 @media(max-width:360px){
  header b{gap:4px;font-size:20px}
- header svg{width:32px}
+ header b img{width:32px;height:32px}
 }
 @media(min-width:901px){
  .visual{top:max(15vh,10vw)}

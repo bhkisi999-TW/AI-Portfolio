@@ -6,7 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI／UX 作品精選</title>
 
-<link rel="stylesheet" href="orbit/style.css"><script defer src="orbit/app.js"></script></head>
+<link rel="stylesheet" href="orbit/style.css"><script defer src="orbit/app.js"></script><style>
+.experience{border-top:1px solid #22326133;margin-top:22px;padding-top:18px}
+.experience ol{list-style:none;padding:0;counter-reset:step}
+.experience li{position:relative;margin-top:14px;padding-left:40px;counter-increment:step}
+.experience li:before{content:counter(step);position:absolute;left:0;top:0;width:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--accent);color:white;font-weight:700}
+.experience strong{display:block;color:var(--accent)}
+.experience p{margin-top:16px;font-size:14px;color:#324661}
+#lucky-guide{scroll-margin-top:24px}
+</style></head>
 <body>
 <main id="space">
 <header><b><svg width="42" height="36" viewBox="0 0 44 36" fill="none" aria-hidden="true"><circle cx="22" cy="18" r="13" fill="currentColor"/><ellipse cx="22" cy="18" rx="22" ry="6" transform="rotate(-30 22 18)" stroke="currentColor" stroke-width="2"/><path d="M5 28Q20 26 39 8" stroke="var(--ink)" stroke-width="2"/></svg>BoYi Hong</b>
@@ -39,7 +47,7 @@
         <h2>一煎鍾情</h2>
         <p class="d">虛構鍋貼品牌的展示與點餐網站，以夜景暗色與光影營造氛圍，涵蓋品牌故事、菜單、購物車、冷凍禮盒、預約與門市。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>暗色光影主視覺：聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」</li><li>分類以膠囊按鈕篩選，預約按鈕固定在畫面上，點餐路徑短</li><li>可加入手機主畫面（PWA），手機優先檢查版面</li></ul></div>
-        <div class="meta"><span><b>我負責</b>初版依課堂規格由 Claude Code 生成；我重新設計整體視覺與 UI/UX，並串接訂單流程。</span><span><b>AI 使用</b>Claude Code 生成初版與改版程式；照片與 App 圖示用 ChatGPT 生成，皆為示意素材。</span></div>
+        <div class="meta"><span><b>我的角色</b>從課堂提供的網站初版出發，重新規劃虛構鍋貼品牌的視覺識別與操作體驗。以暗色光影、食物攝影與文字造型建立品牌氛圍，並整合菜單瀏覽、購物車與訂單流程。</span><span><b>AI 協作</b>運用 Claude Code 將設計需求轉化為網頁功能，透過自然語言描述與截圖回饋反覆調整介面細節。餐點照片與 App 圖示則使用 ChatGPT 生成，作為虛構品牌的示意素材。</span></div>
         
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Potstickers/" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
@@ -51,7 +59,7 @@
         <h2>Lucky Life 人生扭蛋（第一階段）</h2>
         <p class="d">每天抽一顆扭蛋、接一個今天就能完成的小任務，做完領幸運幣。以水晶玻璃質感建立品牌識別。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>透明水晶扭蛋機搭配打字機標題，抽扭蛋有零件組合動畫</li><li>偏好設定：主題做成五張發光小卡，時間與推薦方式用水晶滑軌</li><li>手機優先，統一組員製作的任務頁與錢包頁成同一套視覺</li></ul></div>
-        <div class="meta"><span><b>我負責</b>整個網站的主視覺設計：水晶玻璃風格、扭蛋機與各頁版面、動畫；組員製作的頁面由我統一成同一套視覺。視覺修改先做 2～4 個示意選項，選定後才改程式。</span><span><b>AI 使用</b>扭蛋機與角色圖片以 AI 生成；程式以組員的雛形為基礎。</span></div>
+        <div class="meta"><span><b>我的角色</b>主導團隊專題的整體視覺與互動設計，以水晶玻璃質感建立品牌識別，規劃扭蛋機造型、抽取動畫與各頁版面，並整合組員製作的任務頁與錢包頁，維持一致的視覺體驗。</span><span><b>AI 協作</b>以組員的程式雛形為基礎，使用 Claude Code 進行前端開發，搭配 ChatGPT 生成角色與扭蛋機零件素材。視覺修改前先比較 2～4 組示意方案，並將程式實作與成果驗證交由不同 AI 協作，透過交叉檢查降低遺漏問題的機會。</span></div>
         
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V1/#home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
@@ -63,7 +71,16 @@
         <h2>Lucky Life（第二階段）</h2>
         <p class="d">改版成 AI 行銷實戰練習平台，分學員與培訓單位兩種身分，沿用水晶視覺並新增工作台與成效儀表板。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>四步驟進度條（理解情境、組裝指令、執行驗證、儲存 Skill），右側固定 AI 教練面板</li><li>培訓儀表板：左側色條指標卡、「原本 vs AI 協作」對照長條</li><li>資料不確定時直接標示「尚未驗證」，不假裝完整</li><li>收藏布置的狐狸小屋，共 16 件 3D 風格飾品</li></ul></div>
-        <div class="meta"><span><b>我負責</b>整個網站的主視覺設計與前端改版：學員首頁、AI 實戰工作台與培訓儀表板的版面與視覺。</span><span><b>AI 使用</b>飾品與場景圖片以 AI 生成。</span></div>
+        <div class="meta"><span><b>我的角色</b>主導平台前端改版，將原有的扭蛋互動延伸至 AI 行銷實戰練習，重新設計學員首頁、實戰工作台與培訓儀表板，並透過收藏獎勵、狐狸小屋與隱藏互動，增加學習過程中的探索樂趣。</span><span><b>AI 協作</b>由我制定頁面需求、操作流程與驗收標準，使用 Claude Code 進行程式開發、測試與 GitHub 版本整合，搭配 ChatGPT 生成狐狸小屋的場景與收藏飾品，將生成素材應用於可操作的布置系統。</span></div>
+        <section class="experience" id="lucky-guide">
+          <h3>✦ 推薦體驗</h3>
+          <ol>
+            <li><strong>抽第一顆扭蛋</strong>選「學員」，按「載入預期成果示範」取得 12 次抽取機會。進入「狐狸小屋」，在「里程碑扭蛋」下按「抽取收藏」。</li>
+            <li><strong>找出披風彩蛋</strong>第一顆會抽到藍色披風。按「到狐狸小屋點點看」，再點一下穿著披風的狐狸，牠就會跳起來！</li>
+            <li><strong>替狐狸換裝</strong>按「載入全收集示範」解鎖全部 16 件收藏。試著換上酒紅貝雷帽，再挑選擺設、地毯和背景。</li>
+          </ol>
+          <p>已有進度時，按「確定載入」會取代這台裝置上的示範進度。想體驗抽扭蛋，請先玩前兩步。</p>
+        </section>
         
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V2/#student-home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>
@@ -75,7 +92,7 @@
         <h2>銷售與庫存儀表板</h2>
         <p class="d">把營業額、毛利率、商品排行與庫存整理成一眼看懂的網頁，資料與 Google 試算表即時同步，可新增銷售。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>視覺主題由米白綠色文創風，整體改版成「深海夜藍」（只換外觀、不動功能）</li><li>庫存健康度用三色（正常、低於安全庫存、缺料）長條，缺料排最前面</li><li>背景有星空、羅盤、緩慢漂移的海浪；系統設為減少動態時自動停止</li><li>「新增銷售」面板三次迭代：底部滑出 → 置中大卡 → 手機一頁不需捲動</li></ul></div>
-        <div class="meta"><span><b>我負責</b>介面與資料呈現的設計、主題改版與手機版調整。</span><span><b>AI 使用</b>程式碼由 Claude 與 ChatGPT 協助產生、修改與除錯。</span></div>
+        <div class="meta"><span><b>我的角色</b>負責資料視覺化、介面配置與手機版操作設計。從日常觀察到的飄帶與流線設計汲取靈感，發展出深海夜藍的視覺主題，並透過資訊層級、色彩與圖表配置，讓營運數據更容易閱讀。</span><span><b>AI 協作</b>運用 Claude 與 ChatGPT 協助程式開發、修改與除錯，並透過店長、資深店員與新進店員三種 AI 人設模擬操作，整理出 22 個使用卡點，再以低保真互動原型進行改善與重測。</span></div>
         <p class="small">資料皆為模擬；按「新增銷售」會寫入示範試算表。</p>
         <div class="btns"><a class="btn" href="dashboard.html">開啟作品 →</a></div>
       </div>
@@ -87,7 +104,7 @@
         <h2>鍋貼排班系統</h2>
         <p class="d">員工自助排班網頁：點選自己的星座卡片進入，可看月班表、匯出行事曆、線上請假、查看薪資。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>星座徽章卡片選人，不用輸入帳號，一看就懂</li><li>月班表以顏色標示每天人手是否達標，後期經 Figma 優化，呈現更易讀</li><li>手機版改為底部導覽加每日卡片</li><li>薪資頁以 4 位數密碼保護；請假表單即時算出時數</li></ul></div>
-        <div class="meta"><span><b>我負責</b>從零設計整個前端介面：試算表資料導入 Apps Script 後，我設計員工選擇、月班表、請假與薪資頁；後期以人設測試找出卡點，並在 Figma 優化介面。</span><span><b>AI 使用</b>前期：AI 協助實作程式，介面設計由我主導；星座徽章由 GPT 設計，我負責挑選並做成依員工編號裁切的呈現。後期：以 AI 人設跑卡點、設計 prompt，用 Figma Make 產出優化原型，再由 Claude 協助串接回網頁。</span></div>
+        <div class="meta"><span><b>我的角色</b>從零規劃員工排班系統的前端介面，設計員工識別、月班表、請假與薪資查詢流程。後期透過模擬操作找出使用障礙，重新檢視資訊配置與操作路徑，並使用 Figma 優化介面。</span><span><b>AI 協作</b>使用 ChatGPT 生成星座徽章，並結合 Claude、ChatGPT 與 Figma Make 進行介面改善。透過 AI 人設模擬整理出 14 個操作卡點，逐項審核改善建議，採用 4 項、修改 8 項、捨棄 2 項，再生成互動原型並由 Claude 協助整合回網頁。</span></div>
         <p class="small">員工姓名、班表與薪資皆為虛構資料。</p>
         <div class="btns"><a class="btn" href="shift.html">開啟作品 →</a></div>
       </div>
@@ -99,7 +116,7 @@
         <h2>AI 實戰作品集</h2>
         <p class="d">用 Claude 從零打造的個人作品集，深色科技風搭配金色與青綠點綴，以能力方向整理作品。</p>
         <div class="uih"><h3>UI 設計重點</h3><ul><li>WebGL 液態鉻標題、電路板背景，營造科技感</li><li>水晶游標，點擊時迸出火花；按鈕與卡片有按壓回饋</li><li>作品卡片 3D 傾斜與全息光澤，點開以轉場銜接詳細頁</li><li>關於我卡片的閃電邊框，與兩組顏色區分的標籤（AI 工具、自動化）</li><li>尊重系統「減少動態」設定，並完成多個斷點的響應式</li></ul></div>
-        <div class="meta"><span><b>我負責</b>視覺與版面方向、內容架構與作品整理。</span><span><b>AI 使用</b>以 Claude 協助實作前端程式。</span></div>
+        <div class="meta"><span><b>我的角色</b>獨立規劃個人作品集的視覺風格、資訊架構與互動體驗。透過每日排程學習新的網頁設計技術，並持續觀察國內外設計網站與動態效果，將適合的技法應用於液態金屬標題、水晶游標及立體卡片等互動設計。</span><span><b>AI 協作</b>將蒐集到的設計靈感與互動需求整理成具體指令，透過 Claude 協助前端實作。搭配實際操作、截圖回饋與反覆驗收，逐步調整動畫效果、視覺細節及不同裝置的呈現方式。</span></div>
         
         <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/AI-Portfolio/" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
       </div>

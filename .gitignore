@@ -14,6 +14,7 @@
 !/assets/
 !/data/
 !/works/
+!/showcase/
 
 # 3) 即使在公開資料夾內，也排除系統暫存檔
 .DS_Store

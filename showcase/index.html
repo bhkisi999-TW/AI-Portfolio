@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI／UX 作品精選</title>
+<style>
+  :root{--bg:#060c18;--card:#0e1829;--line:#22344f;--teal:#2dd4c4;--gold:#e2b45f;--text:#e8eef7;--mute:#93a4bd}
+  *{box-sizing:border-box;margin:0}
+  body{background:radial-gradient(1200px 600px at 20% -10%,#12264a55,transparent),var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;line-height:1.65}
+  .wrap{max-width:1160px;margin:0 auto;padding:56px 24px 72px}
+  .stamp{display:inline-block;font-size:12px;color:#ff9a6b;border:1px dashed #ff9a6b;padding:2px 10px;border-radius:99px;margin-bottom:20px}
+  h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:.02em;line-height:1.25}
+  h1 span{color:var(--teal)}
+  .lead{margin-top:14px;color:var(--mute);max-width:680px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--teal)}
+  .thumb{aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .tag{padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+  .tag.t{color:var(--gold);border-color:#e2b45f66}
+  h2{font-size:20px;line-height:1.35}
+  p.d{color:#c4d0e2;font-size:15px}
+  .uih h3{font-size:13px;color:var(--teal);letter-spacing:.08em;margin-bottom:4px}
+  .uih ul{padding-left:18px;font-size:14px;color:#c4d0e2;display:grid;gap:3px}
+  .uih li::marker{color:var(--teal)}
+  .meta{font-size:14px;color:#c4d0e2;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+  .meta b{display:block;font-size:12px;color:var(--gold);font-weight:500;letter-spacing:.06em}
+  .small{font-size:12.5px;color:var(--mute)}
+  .btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+  .btn{color:#04201d;background:var(--teal);font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+  .note{margin-top:36px;font-size:13px;color:var(--mute)}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:36px 16px 56px}}
+  @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UI／UX 設計作品<span>精選</span></h1>
+  <p class="lead">6 個可直接操作的網頁作品，涵蓋品牌網站、互動體驗、資料儀表板與內部工具。每個作品附上設計重點、我的負責範圍，以及 AI 的使用方式。</p>
+  <div class="grid">
+    <article class="card">
+      <div class="thumb"><img src="img/pot.jpg" alt="一煎鍾情 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">品牌網站</span></div>
+        <h2>一煎鍾情</h2>
+        <p class="d">虛構鍋貼品牌的展示與點餐網站，以夜景暗色與光影營造氛圍，涵蓋品牌故事、菜單、購物車、冷凍禮盒、預約與門市。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>暗色光影主視覺：聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」</li><li>分類以膠囊按鈕篩選，預約按鈕固定在畫面上，點餐路徑短</li><li>可加入手機主畫面（PWA），手機優先檢查版面</li></ul></div>
+        <div class="meta"><span><b>我負責</b>初版依課堂規格由 Claude Code 生成；我重新設計整體視覺與 UI/UX，並串接訂單流程。</span><span><b>AI 使用</b>Claude Code 生成初版與改版程式；照片與 App 圖示用 ChatGPT 生成，皆為示意素材。</span></div>
+        
+        <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Potstickers/" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="img/v1.jpg" alt="Lucky Life 人生扭蛋（第一階段） 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">互動體驗</span><span class="tag">團隊專題</span></div>
+        <h2>Lucky Life 人生扭蛋（第一階段）</h2>
+        <p class="d">每天抽一顆扭蛋、接一個今天就能完成的小任務，做完領幸運幣。以水晶玻璃質感建立品牌識別。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>透明水晶扭蛋機搭配打字機標題，抽扭蛋有零件組合動畫</li><li>偏好設定：主題做成五張發光小卡，時間與推薦方式用水晶滑軌</li><li>手機優先，統一組員製作的任務頁與錢包頁成同一套視覺</li></ul></div>
+        <div class="meta"><span><b>我負責</b>主視覺與扭蛋機頁面的設計與前端呈現；視覺修改先做 2～4 個示意選項，選定後才改程式。</span><span><b>AI 使用</b>扭蛋機與角色圖片以 AI 生成；程式以組員的雛形為基礎。</span></div>
+        
+        <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V1/#home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="img/v2.jpg" alt="Lucky Life（第二階段） 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">互動體驗</span><span class="tag">團隊專題</span></div>
+        <h2>Lucky Life（第二階段）</h2>
+        <p class="d">改版成 AI 行銷實戰練習平台，分學員與培訓單位兩種身分，沿用水晶視覺並新增工作台與成效儀表板。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>四步驟進度條（理解情境、組裝指令、執行驗證、儲存 Skill），右側固定 AI 教練面板</li><li>培訓儀表板：左側色條指標卡、「原本 vs AI 協作」對照長條</li><li>資料不確定時直接標示「尚未驗證」，不假裝完整</li><li>收藏布置的狐狸小屋，共 16 件 3D 風格飾品</li></ul></div>
+        <div class="meta"><span><b>我負責</b>前端主導完成改版：學員首頁、工作台與培訓儀表板的版面與視覺。</span><span><b>AI 使用</b>飾品與場景圖片以 AI 生成。</span></div>
+        
+        <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/Lucky-Life-V2/#student-home" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="img/sales.jpg" alt="銷售與庫存儀表板 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">資料儀表板</span></div>
+        <h2>銷售與庫存儀表板</h2>
+        <p class="d">把營業額、毛利率、商品排行與庫存整理成一眼看懂的網頁，資料與 Google 試算表即時同步，可新增銷售。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>視覺主題由米白綠色文創風，整體改版成「深海夜藍」（只換外觀、不動功能）</li><li>庫存健康度用三色（正常、低於安全庫存、缺料）長條，缺料排最前面</li><li>背景有星空、羅盤、緩慢漂移的海浪；系統設為減少動態時自動停止</li><li>「新增銷售」面板三次迭代：底部滑出 → 置中大卡 → 手機一頁不需捲動</li></ul></div>
+        <div class="meta"><span><b>我負責</b>介面與資料呈現的設計、主題改版與手機版調整。</span><span><b>AI 使用</b>程式碼由 Claude 與 ChatGPT 協助產生、修改與除錯。</span></div>
+        <p class="small">資料皆為模擬；按「新增銷售」會寫入示範試算表。</p>
+        <div class="btns"><a class="btn" href="dashboard.html">本頁預覽</a><a class="btn ghost" href="https://script.google.com/macros/s/AKfycbxGdaLpxrFnsJVx-AeuZD-wm_eUSsAx6GSIpQQT7tg62XFbKymWLrruz9OSCDrwAKY7mw/exec" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="img/shift.jpg" alt="鍋貼排班系統 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">內部工具</span></div>
+        <h2>鍋貼排班系統</h2>
+        <p class="d">員工自助排班網頁：點選自己的星座卡片進入，可看月班表、匯出行事曆、線上請假、查看薪資。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>星座徽章卡片選人，不用輸入帳號，一看就懂</li><li>月班表以顏色標示每天人手是否達標，並大幅改版得更易讀</li><li>手機版改為底部導覽加每日卡片</li><li>薪資頁以 4 位數密碼保護；請假表單即時算出時數</li></ul></div>
+        <div class="meta"><span><b>我負責</b>介面設計與前端改版，並以人設測試找出使用卡點。</span><span><b>AI 使用</b>先用 AI 人設跑卡點、設計 prompt，再由 Figma Make 生成原型，之後用 Claude 協助串接成可用網頁；星座徽章由 GPT 設計，我負責挑選並做成依員工編號裁切的呈現。</span></div>
+        <p class="small">員工姓名、班表與薪資皆為虛構資料。</p>
+        <div class="btns"><a class="btn" href="shift.html">本頁預覽</a><a class="btn ghost" href="https://script.google.com/macros/s/AKfycbxCyqUPmbsLYArYqYSWV79YepOLi-_lbWsQ32NQ4UC8GE9bL22wCf2WPGeg6z2dyPrEtA/exec" target="_blank" rel="noopener">開啟原網頁 ↗</a><a class="btn ghost" href="https://www.figma.com/make/L1NmMQRGQfBkG05TONjObP/Prototype-Lab%EF%BD%9C%E6%8E%92%E7%8F%AD%E8%A1%A8?p=f" target="_blank" rel="noopener">看 Figma 原型 ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="img/portfolio.jpg" alt="AI 實戰作品集 畫面" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="tag t">個人作品集</span></div>
+        <h2>AI 實戰作品集</h2>
+        <p class="d">用 Claude 從零打造的個人作品集，深色科技風搭配金色與青綠點綴，以能力方向整理作品。</p>
+        <div class="uih"><h3>UI 設計重點</h3><ul><li>液態鉻標題、電路板背景與水晶游標，營造科技感</li><li>作品卡片 3D 傾斜與全息光澤，點開以轉場銜接詳細頁</li><li>兩組標籤顏色區分 AI 工具與自動化，資訊層級清楚</li><li>尊重系統「減少動態」設定，並完成多個斷點的響應式</li></ul></div>
+        <div class="meta"><span><b>我負責</b>視覺與版面方向、內容架構與作品整理。</span><span><b>AI 使用</b>以 Claude 協助實作前端程式。</span></div>
+        
+        <div class="btns"><a class="btn" href="https://bhkisi999-tw.github.io/AI-Portfolio/" target="_blank" rel="noopener">開啟原網頁 ↗</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">所有作品皆為課堂或專題練習，店名、人物與數據為虛構或示範資料。</p>
+</div>
+</body>
+</html>

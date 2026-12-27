@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var SMALL = ".topbar__nav a, .logo, .btn, .chip, .evidence, .modal__close";
-  var LARGE = ".card, .cap-btn";
+  var LARGE = ".card, .pick, .cap-btn";
   var MIN_SHOW = 150;        // 快速點一下也至少顯示這麼久（毫秒）
   var TOUCH_DELAY = 70;      // 觸控稍等一下，確定不是要滑動頁面
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");

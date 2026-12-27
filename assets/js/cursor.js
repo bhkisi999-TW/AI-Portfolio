@@ -26,7 +26,7 @@
     sparkMax: 90,             // 同時最多幾顆
     sparkMs: 650,             // 火花停留多久（毫秒）
     sparkWhite: 0.3,          // 白色火花比例
-    clickable: ".btn, .feature, .feature__media, .feature__info, .cap-btn, .evidence, .chip, .card," +
+    clickable: ".btn, .feature, .feature__media, .feature__info, .cap-btn, .evidence, .chip, .card, .pick," +
                " .modal__close, .preview__frame-img, a[href], button, summary, label, [role='button']",
     typing: "input:not([type='range']):not([type='checkbox']):not([type='radio']):not([type='button']), textarea, [contenteditable='true']"
   };

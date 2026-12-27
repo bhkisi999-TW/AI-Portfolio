@@ -8,6 +8,64 @@
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
 
+  // 換行規則：優先斷在標點、不拆開詞語，也不讓一兩個字單獨掉到最後一行
+  var words = window.Intl && Intl.Segmenter ? new Intl.Segmenter("zh-Hant", { granularity: "word" }) : null;
+
+  function textWidth(t) { return t.trim().replace(/[\x20-\x7e]/g, "").length + (t.trim().match(/[\x20-\x7e]/g) || []).length * 0.55; }
+
+  // 英文與數字整組保留（例如 Lemo-Opuscar）；中文依詞語切，零散的單字跟著旁邊的詞走
+  function splitWords(text) {
+    var out = [], hold = "";
+    text.match(/[A-Za-z0-9.+\-]+|[^A-Za-z0-9.+\-]+/g).forEach(function (run) {
+      if (/^[A-Za-z0-9]/.test(run)) { if (hold) out.push(hold); hold = ""; out.push(run); return; }
+      (words ? Array.from(words.segment(run), function (x) { return x.segment; }) : run.split("")).forEach(function (w) {
+        if (/^\s+$/.test(w)) { if (hold) out.push(hold); hold = ""; out.push(w); }
+        else if (/^[的了著們]$/.test(w) && !hold && out.length && !/\s$/.test(out[out.length - 1])) out[out.length - 1] += w;
+        else if (w.length === 1 && hold.length < 3) hold += w;
+        else { out.push(hold + w); hold = ""; }
+      });
+    });
+    if (hold) out.push(hold);
+    return out;
+  }
+
+  function tidyLine(line) {
+    var frag = document.createDocumentFragment();
+    var add = function (t, cls) { if (t) frag.appendChild(cls ? el("span", { class: cls }, [t]) : document.createTextNode(t)); };
+    var parts = line.match(/[^，。；：！？]*[，。；：！？]+[」』）》】]*|[^，。；：！？]+$/g) || [line];
+    // 最後一句太短就併進前一句
+    while (parts.length > 1 && textWidth(parts[parts.length - 1]) < 5) parts.push(parts.splice(-2).join(""));
+    parts.forEach(function (part, i) {
+      if (textWidth(part) <= 12) { add(part, "clause"); return; }
+      var ws = [];
+      part.match(/[^、]*、|[^、]+$/g).forEach(function (piece) { ws = ws.concat(textWidth(piece) <= 9 ? [piece] : splitWords(piece)); });
+      var tail = "";
+      if (i === parts.length - 1) while (ws.length && textWidth(tail) < 5) tail = ws.pop() + tail;
+      ws.forEach(function (x) { add(x, x.length > 1 ? "tail" : ""); });
+      add(tail, "tail");
+    });
+    return frag;
+  }
+
+  function tidyText(text) {
+    var lines = String(text).split("\n");
+    if (lines.length === 1) return tidyLine(lines[0]);
+    var frag = document.createDocumentFragment();
+    lines.forEach(function (line) { 
+      // 條列（・ 或 1.）第二行縮排對齊；每個完整句子包成一組，說明文字會優先在句號處換行
+      var item = /^(・|\d+\. )/.test(line);
+      var sentences = line.match(/[^。]*。[」』）]*|[^。]+$/g) || [line];
+      frag.appendChild(el("span", { class: item ? "line line--item" : "line" }, sentences.map(function (t) {
+        return el("span", { class: "sentence" }, [tidyLine(t)]);
+      })));
+    });
+    return frag;
+  }
+
+  function isProse(tag, cls) {
+    return tag === "p" || tag === "figcaption" || tag === "li" || /summary|desc|__text|notice/.test(cls || "");
+  }
+
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
     if (attrs) {
@@ -15,7 +73,9 @@
         var v = attrs[k];
         if (v === undefined || v === null || v === false) return;
         if (k === "class") node.className = v;
-        else if (k === "text") node.textContent = v;
+        else if (k === "text") {
+          if (isProse(tag, attrs.class)) node.appendChild(tidyText(v)); else node.textContent = v;
+        }
         else node.setAttribute(k, v === true ? "" : v);
       });
     }
@@ -86,7 +146,9 @@
   function renderSite(site) {
     document.querySelectorAll("[data-site]").forEach(function (node) {
       var v = site[node.getAttribute("data-site")];
-      if (hasText(v)) node.textContent = v; else node.hidden = true;
+      if (!hasText(v)) { node.hidden = true; return; }
+      node.textContent = "";
+      node.appendChild(node.tagName === "P" ? tidyText(v) : document.createTextNode(v));
     });
     if (hasText(site.brand)) document.title = site.brand;
   }
@@ -390,7 +452,17 @@
     var d = state.data;
     var grid = $("#grid");
     grid.innerHTML = "";
-    var list = d.works.filter(function (w) { return state.filter === "all" || w.category === state.filter; });
+    // 完成日期新到舊（跨日範圍取最後一天；同一天的，資料裡排後面的較新）
+    var list = d.works.filter(function (w) { return state.filter === "all" || w.category === state.filter; })
+      .map(function (w, i) { return { w: w, i: i, end: String(w.completedAt || "").split("~").pop().trim() }; })
+      .sort(function (a, b) { return b.end.localeCompare(a.end) || b.i - a.i; })
+      .map(function (x) { return x.w; });
+    // 精選（featured: true）只在「全部」時獨立成一區，順序照 data/works.js
+    var picks = state.filter === "all" ? d.works.filter(function (w) { return w.featured === true; }) : [];
+    var rest = list.filter(function (w) { return picks.indexOf(w) < 0; });
+    var pickList = $("#work-feature");
+    pickList.innerHTML = "";
+    pickList.hidden = $("#work-feature-head").hidden = picks.length === 0;
 
     $("#empty").hidden = d.works.length > 0;
     grid.hidden = d.works.length === 0;
@@ -400,7 +472,8 @@
       ? (state.filter === "all" ? "顯示全部 " : "顯示「" + cat.label + "」") + list.length + " 件作品"
       : "";
 
-    list.forEach(function (w, i) {
+    picks.concat(rest).forEach(function (w, k) {
+      var isPick = k < picks.length, i = isPick ? k : k - picks.length;
       var c = d.catMap[w.category];
       var titleId = "card-title-" + w.id;
       var media = el("span", { class: "card__media" });
@@ -413,12 +486,12 @@
       }
       if (firstVideo(w)) media.appendChild(playIcon("card__play", 22));
 
-      var card = el("button", { type: "button", class: "card", "aria-labelledby": titleId,
+      var card = el("button", { type: "button", class: isPick ? "pick" : "card", "aria-labelledby": titleId,
                                 "aria-haspopup": "dialog" }, [
         media,
         el("span", { class: "card__body" }, [
           el("span", { class: "card__meta" }, [
-            el("span", { class: "card__num", "aria-hidden": "true", text: pad(i + 1) }),
+            el("span", { class: "card__num", "aria-hidden": "true", text: (isPick ? "精選 " : "") + pad(i + 1) }),
             hasText(w.completedAt) ? el("span", { class: "card__date", text: w.completedAt }) : null
           ]),
           el("span", { class: "card__cat" }, [
@@ -432,7 +505,7 @@
         ])
       ]);
       card.addEventListener("click", function () { openWork(w, card); });
-      grid.appendChild(el("li", null, [card]));
+      (isPick ? pickList : grid).appendChild(el("li", isPick ? { class: "skill skill--holo" } : null, [card]));
     });
   }
 
@@ -566,7 +639,7 @@
       ]),
       hasText(w.notice) ? el("p", { class: "notice", role: "note" }, [
         el("span", { class: "notice__label", text: hasText(w.badge) ? w.badge : "說明" }),
-        el("span", { text: w.notice })
+        el("span", { class: "notice__text", text: w.notice })
       ]) : null,
       (paras.length || aside.length) ? el("div", { class: "detail__cols" }, [
         el("div", { class: "detail__desc" }, paras),
@@ -587,7 +660,9 @@
     var modal = $("#modal");
     var autoplay = !!(opts && opts.autoplay);
 
+    state.opening = true;
     function show() {
+      state.opening = false;
       modal.showModal();
       $(".modal__panel", modal).scrollTop = 0;
       document.body.style.overflow = "hidden";
@@ -705,7 +780,7 @@
     if (!modal.open) return;
     var s = state.shot;
     state.shot = null;
-    var back = s && document.contains(s.to) ? shotOf(s.from && (s.from.closest(".card, .feature") || s.from)) : null;
+    var back = s && document.contains(s.to) ? shotOf(s.from && (s.from.closest(".card, .pick, .feature") || s.from)) : null;
     if (!back || !canTransition() || !isVisible(s.to)) { modal.close(); return; }
     runTransition(s.to, back, function () { modal.close(); });
   }
@@ -751,6 +826,7 @@
     // Esc 關閉也走同一個轉場
     modal.addEventListener("cancel", function (e) { e.preventDefault(); closeModal(); });
     modal.addEventListener("close", function () {
+      if (state.opening || modal.open) return; // 關閉後馬上又開了下一件：不要清掉新內容
       document.body.style.overflow = "";
       $("#modal-body").querySelectorAll("video, audio").forEach(function (v) { v.pause(); });
       $("#modal-body").innerHTML = ""; // 停止 iframe 播放

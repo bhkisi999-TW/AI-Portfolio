@@ -25,6 +25,134 @@
  */
 window.PORTFOLIO_WORKS = [
   {
+    "id": "ririsheng-street-site",
+    "featured": true,
+    "title": "日日省：超能商店街",
+    "category": "product-uiux",
+    "summary": "可以逛的 3D 微縮商店街：六間會自轉的 WebGL 立體小屋、日夜變化與煙火，再把接單、庫存、排班做成能親手操作的示範。",
+    "description": "日日省是我模擬經營的品牌，主題是用自動化幫小店省時間。我把六項服務做成一條微縮商店街，讓訪客用逛街的方式看懂，再親手操作一次。\n\n【1｜3D 與動畫技術】\n・立體小屋：六間店都是 GLB 3D 模型，用 WebGL2 即時渲染。沒有套用 3D 函式庫，光影、金屬反光和柔邊陰影由專用著色器（shader）計算。\n・鏡頭轉場：點選店家時鏡頭推近，離開時拉回整條街。\n・日夜與煙火：逛完兩間轉黃昏、四間入夜亮燈，六間全逛完放煙火；煙火以 Canvas 粒子即時繪製。\n・角色動畫：吉祥物「小時」會走路、上發條、指路，並依訪客選的困擾帶路。\n\n【2｜可操作的服務示範】\n送出一筆訂單，備餐表會更新，隔壁店的庫存同步扣除；改單沿用原單號；排班可以實際換人。訂單和庫存共用同一份示範資料，不是靜態畫面。\n\n【3｜我怎麼分配 AI】\n・我：決定商店街概念、六項服務與導覽動線，挑選設計稿，逐版驗收並提出修改。\n・GPT-6.3 Astra（Codex）：Astra 推出後，我用這個專案實測它的 3D 能力，由它依設計稿建立模型，開發渲染、互動與導覽。\n・Claude Code：首頁版面與無障礙改善，以及後續服務影片的整合上線。\n・換 AI 接手時用交接文件銜接，寫明已定案的設計、驗收結果和待修項目，避免重做或改掉已確認的部分。\n\n【4｜效能與體驗】\n手機版點了才載入 3D，影片延後載入；支援加到主畫面與離線快取，也會配合系統的「減少動態」設定。",
+    "badge": "課外延伸作品",
+    "tools": [
+      "GPT-6.3 Astra（Codex）",
+      "Claude Code",
+      "WebGL2",
+      "Canvas",
+      "GitHub Pages"
+    ],
+    "coverImage": "works/ririsheng-street-site/cover.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/ririsheng-street-site/cover.jpg",
+        "alt": "超能商店街首頁畫面"
+      }
+    ],
+    "links": [
+      {
+        "label": "開啟網站",
+        "url": "https://bhkisi999-tw.github.io/Biz-ririsheng/"
+      }
+    ],
+    "completedAt": "2026-12-16 ~ 2026-12-24",
+    "notice": "日日省為個人模擬經營的品牌；網站中的店家、訂單與數字皆為示範內容。"
+  },
+  {
+    "id": "uiux-showcase-orbit",
+    "featured": true,
+    "title": "UI／UX 精選：太空貓星系",
+    "category": "product-uiux",
+    "summary": "會看著游標、換動作的太空貓，帶你進入六個作品世界。以原生 CSS 與 JavaScript 做出 2.5D 互動，不靠動畫函式庫。",
+    "description": "我把 6 個可操作的網頁作品收進一個太空主題的精選頁，讓入口本身也能展現互動設計。\n\n【1｜互動與動畫技術】\n・視線追蹤：計算游標與太空貓的相對位置，讓牠跟著游標轉向。\n・六個世界：移到不同星球，天空色調和太空貓動作一起切換；手機改用左右滑動。\n・星球軌道：以 CSS offset-path 讓星球沿橢圓軌道繞行，並從作品截圖後方穿過，做出前後景深。\n・頁內預覽：不離開頁面就能放大看作品，關閉後回到原本位置。\n\n【2｜我怎麼分配 AI】\n・我：決定太空貓與六個世界的方向，撰寫需求與驗收條件，挑選方案並確認每次修改。\n・Claude Code：完成第一版頁面、作品內容與截圖整理。\n・GPT-6.3 Astra：Astra 推出後，我請它接手整頁風格改版與互動特效，測試它的實作能力。\n・交接文件先寫清楚不能改的內容、特效的正確行為和手機操作方式，再請另一個 AI 接手。\n\n【3｜效能與無障礙】\n動畫離開畫面就停止；偵測到省流量或較低階的裝置會改用精簡效果；星球轉動可以暫停，也支援鍵盤操作與「減少動態」設定。\n\n【4｜收錄作品】\n一煎鍾情、Lucky Life 第一與第二階段、銷售與庫存儀表板、鍋貼排班系統、AI 實戰作品集。每件都附 UI 設計重點、我的角色與 AI 協作方式。",
+    "badge": "課外延伸作品",
+    "tools": [
+      "Claude Code",
+      "GPT-6.3 Astra",
+      "CSS 動畫",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "coverImage": "works/uiux-showcase-orbit/cover.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/uiux-showcase-orbit/cover.jpg",
+        "alt": "UI／UX 作品精選首頁：太空貓與六顆作品星球"
+      }
+    ],
+    "links": [
+      {
+        "label": "開啟作品精選",
+        "url": "https://bhkisi999-tw.github.io/AI-Portfolio/showcase/"
+      }
+    ],
+    "completedAt": "2026-12-20"
+  },
+  {
+    "id": "ririsheng-films",
+    "featured": true,
+    "title": "日日省：宣傳短片",
+    "category": "brand-content",
+    "summary": "7 支短片、7 種做法，從 3D、粒子特效到積木定格。由我規劃與驗收，混搭 Claude Opus 與 GPT Astra 製作。",
+    "description": "日日省是我模擬經營的品牌。我為它做了一支總覽和六支服務短片，每支換一種視覺技術。影片以程式逐格算出畫面，所以鏡頭、光影和節拍都能精準修改。\n\n【1｜3D 與特效技術】\n・3D 場景：4 支以 three.js 製作，包含材質、燈光、景深、光暈與鏡頭運動。\n・粒子與著色器：訂單紙溶解成粒子，冷凍庫炸開再重組，粒子最後聚成叫貨單。\n・2D 動畫：漫畫分格、文字閃切，以及用 Python 逐格合成的光學轉場。\n・聲音：配樂與音效以程式編曲、合成，讓動作對準節拍。\n\n【2｜我的混搭方法：Opus × Astra】\n我先用 Astra 測試性能，新版 Claude Opus 推出後再加入混搭，讓兩個 AI 各做擅長的事。《庫存叫貨》與《形象網站》就是這樣完成的：\n1. 我：決定故事，從參考裡選出要用的特效。\n2. GPT-6.3 Astra：讀懂參考特效的原始碼，拆解成動畫說明書。\n3. Claude Opus：依說明書寫出 3D 場景、鏡頭、動畫與配樂。\n4. 我：先看樣本，點頭後才做完整版。\n5. 獨立驗收：由沒有參與製作的 AI 小幫手檢查，不合格就退回重做。\n6. 我：看完整片，提出修改並決定上線。\n\n【3｜代表作：形象網站怎麼完成】\n・起點：一個普通網頁，標題長成液態金屬，水晶游標劃過，網站開始有了質感。\n・技術：金屬與水晶用 three.js 的物理材質計算反光、折射與色散；商店街收進一顆水晶球，鏡頭再穿進球裡。\n・實錄結合 3D：逐格錄下我自己的網站，再接上街燈、噴水池，以及網頁翻面變成儀表板的 3D 動畫。\n・過程：3 張靜態畫面 → 5 秒樣本 → 30 秒初版 → 我提出三處修改 → 定稿。\n\n【4｜其他影片的分工】\n・總覽片：GPT-6.3 Astra 製作，包含場景生成、動畫與配樂。\n・網站訂單、線上排班表：Claude Opus 製作 3D 場景與動畫。\n・圖片素材：LINE 自動回覆用 Gemini 生成，評論整理用 ChatGPT 生成。\n・影片風格：網站訂單、LINE 自動回覆、評論整理、線上排班表，使用 GitHub 開源 Skill「Lemo-Opuscar」的風格，再換成自己的角色、場景和故事。\n・旁白：LINE 自動回覆以 CapCut 文字轉語音製作。\n\n【5｜我負責的判斷】\n決定故事、挑選風格、定稿腳本、看片修改與最終驗收。例如排班表原本是試算表風格，我覺得質感太平，改成積木；庫存片第一版的比喻不夠直覺，就整支重做。",
+    "badge": "課外延伸作品",
+    "notice": "日日省為個人模擬經營的品牌；影片中的店家、人物、訂單與數字皆為示範內容。",
+    "tools": [
+      "Claude Code（Opus）",
+      "GPT-6.3 Astra",
+      "ChatGPT",
+      "Gemini",
+      "three.js",
+      "Python",
+      "Lemo-Opuscar",
+      "CapCut"
+    ],
+    "coverImage": "works/ririsheng-films/cover.jpg",
+    "preview": [
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/result.mp4",
+        "caption": "1｜總覽：你只看結果（30 秒）\n技術：AI 生成 7 張寫實場景，用 Python 與 OpenCV 逐格做出鏡片折射、翻頁、雨絲和熱氣。\nAI 分工：GPT-6.3 Astra 製作。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/stock.mp4",
+        "caption": "2｜庫存叫貨：打烊前的 17 包（25 秒）\n技術：用 three.js 3D 做出透視掃描、溶解成粒子、數字彈撞、炸開重組、粒子聚成叫貨單，由同一批亮黃粒子串起。\nAI 分工：Astra 拆解特效，Claude Opus 製作。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/website.mp4",
+        "caption": "3｜形象網站（30 秒）\n技術：用 three.js 3D 做出液態金屬標題、會折射的水晶游標、穿進水晶球的商店街、噴水池與亮起的街燈，最後網頁翻面變成儀表板；搭配自己網站的逐格實錄，1080p、每秒 60 格。\nAI 分工：Astra 拆解特效，Claude Opus 製作 3D、剪接與配樂。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/line.mp4",
+        "caption": "4｜LINE 自動回覆（25 秒）\n技術：使用 GitHub 開源 Skill「Lemo-Opuscar」的文字閃切風格，字卡和畫面以 150 BPM 節拍硬切。\nAI 分工：Gemini 生成 8 張角色與場景圖，CapCut 文字轉語音製作中文旁白。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/review-demo.mp4",
+        "caption": "5｜評論整理（25 秒）\n技術：使用 GitHub 開源 Skill「Lemo-Opuscar」的漫畫分格風格，角色破格出場，一拳炸開畫面格子。\nAI 分工：ChatGPT 生成角色定裝與分鏡圖，再以程式完成分格、動畫與配樂。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/orders.mp4",
+        "caption": "6｜網站訂單（32 秒）\n技術：three.js 3D，使用 GitHub 開源 Skill「Lemo-Opuscar」的桌面卡片穿梭風格。立體像素小人、一鏡到底的運鏡、景深與光暈，動作對準音樂節拍。\nAI 分工：Claude Opus 製作。"
+      },
+      {
+        "type": "video",
+        "src": "https://bhkisi999-tw.github.io/Biz-ririsheng/videos/schedule.mp4",
+        "caption": "7｜線上排班表（25 秒）\n技術：three.js 3D，使用 GitHub 開源 Skill「Lemo-Opuscar」的積木玩具風格。柔光箱、環境光照與淺景深模擬微距攝影；角色每秒 12 格、鏡頭 24 格，做出定格動畫感。\nAI 分工：Claude Opus 製作。"
+      }
+    ],
+    "links": [
+      {
+        "label": "到日日省網站看",
+        "url": "https://bhkisi999-tw.github.io/Biz-ririsheng/"
+      }
+    ],
+    "completedAt": "2026-12-15 ~ 2026-12-24"
+  },
+  {
     "id": "jinyuanbao-year-end-party-2026",
     "title": "金元寶鍋貼：2026 年度感恩尾牙企畫",
     "category": "business-pitch",
@@ -719,7 +847,7 @@ window.PORTFOLIO_WORKS = [
     "notice": "影片中的學員、公司與活動皆為虛構示範資料。旁白為 CapCut 合成語音。配樂取樣：Salamander Grand Piano V3，作者 Alexander Holm，CC BY 3.0（https://creativecommons.org/licenses/by/3.0/），經編曲合成使用；VS Chamber Orchestra CE、VCSL（CC0）。字型：Inter、Noto Sans TC、JetBrains Mono（SIL OFL 1.1）。Lucky Life 為團隊專題，本片由我製作；影片中的角色、扭蛋與飾品圖片以 AI 生成，非官方合作。",
     "tools": [
       "Claude Code",
-      "lemo-opuscar",
+      "Lemo-Opuscar",
       "CapCut"
     ],
     "coverImage": "works/lucky-life-film/cover.jpg",

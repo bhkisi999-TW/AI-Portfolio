@@ -25,6 +25,94 @@
  */
 window.PORTFOLIO_WORKS = [
   {
+    "id": "uiux-showcase-orbit",
+    "featured": true,
+    "title": "UI／UX 精選：太空貓星系",
+    "category": "product-uiux",
+    "summary": "會看著游標、換動作的太空貓，帶你進入六個作品世界。以原生 CSS 與 JavaScript 做出 2.5D 互動，不靠動畫函式庫。",
+    "description": "我把 6 個可操作的網頁作品收進一個太空主題的精選頁，讓入口本身也能展現互動設計。\n\n【1｜互動與動畫技術】\n・視線追蹤：計算游標與太空貓的相對位置，讓牠跟著游標轉向。\n・六個世界：移到不同星球，天空色調和太空貓動作一起切換；手機改用左右滑動。\n・星球軌道：以 CSS offset-path 讓星球沿橢圓軌道繞行，並從作品截圖後方穿過，做出前後景深。\n・頁內預覽：不離開頁面就能放大看作品，關閉後回到原本位置。\n\n【2｜我怎麼分配 AI】\n・我：決定太空貓與六個世界的方向，撰寫需求與驗收條件，挑選方案並確認每次修改。\n・Claude Code：完成第一版頁面、作品內容與截圖整理。\n・GPT-6.3 Astra：Astra 推出後，我請它接手整頁風格改版與互動特效，測試它的實作能力。\n・交接文件先寫清楚不能改的內容、特效的正確行為和手機操作方式，再請另一個 AI 接手。\n\n【3｜效能與無障礙】\n動畫離開畫面就停止；偵測到省流量或較低階的裝置會改用精簡效果；星球轉動可以暫停，也支援鍵盤操作與「減少動態」設定。\n\n【4｜收錄作品】\n一煎鍾情、Lucky Life 第一與第二階段、銷售與庫存儀表板、鍋貼排班系統、AI 實戰作品集。每件都附 UI 設計重點、我的角色與 AI 協作方式。",
+    "badge": "課外延伸作品",
+    "tools": [
+      "Claude Code",
+      "GPT-6.3 Astra",
+      "CSS 動畫",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "coverImage": "works/uiux-showcase-orbit/cover.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/uiux-showcase-orbit/cover.jpg",
+        "alt": "UI／UX 作品精選首頁：太空貓與六顆作品星球"
+      }
+    ],
+    "links": [
+      {
+        "label": "開啟作品精選",
+        "url": "https://bhkisi999-tw.github.io/AI-Portfolio/showcase/"
+      }
+    ],
+    "completedAt": "2026-12-20"
+  },
+  {
+    "id": "constellation-aquarius-film",
+    "featured": true,
+    "title": "CONSTELLATION：水瓶座覺醒",
+    "category": "brand-content",
+    "badge": "課外延伸作品",
+    "summary": "約 1 分鐘的電玩風格科幻動作短片：先用 GPT 畫好首尾幀，再以 Google Flow 生成動態，完成戰甲覺醒與水蛇對決。",
+    "description": "《CONSTELLATION》是我構思的星座戰士短片系列，第一部是水瓶座覺醒篇。主角推開科技門，走進荒廢的籃球場，握碎星座水晶球、披上戰甲，手持長槍迎戰異獸。成片約 1 分鐘（1920×1080、30 fps），沒有字幕與配樂，以畫面和音效說故事。\n\n【製作流程】設定圖 → 首尾幀分鏡 → 影片生成 → 剪接後製。不直接用一句話生成影片，而是先把每個鏡頭的起點和終點畫好，再讓 AI 補上中間的動作。\n\n【1｜先用 GPT 建立視覺設定】\n・主角：變身前的角色設定表，包含三視圖、服裝細節與配色。\n・異獸：「深淵獵獸」設定表，分成普通型與體型更大的首領型，以深灰骨甲與熔岩橙紋路為主。\n・場景：荒廢籃球場的多角度設定，以夕陽、積水與破損籃框營造氛圍。\n・道具：水瓶座水晶球與長槍各有單品圖。\n・設定圖用來定方向。實際生成後，異獸和場景仍與原始設定有些差異，所以再用首尾幀控制每個鏡頭。\n\n【2｜用首尾幀控制鏡頭】\n・每個主要鏡頭先用 GPT 生成「第一格」和「最後一格」，決定構圖、站位與動作結果。\n・再交給 Google Flow 生成中間的動態，戰鬥片段多為 4 秒。\n・例如水蛇登場：首幀是舉槍蓄勢，尾幀是水蛇張口，中間由水柱匯集成形。\n・鏡頭要連續時，就取上一段的最後一格，修復畫面後當成下一段的起點。\n\n【3｜技術難點：跨鏡頭的角色一致性】\n・問題：生成式 AI 每次都是重新產生畫面，不會真正記得同一個人。角度、光線或表情一變，五官比例就可能偏移，也就是「身分漂移」。\n・角度：從回望轉到正面，可見的臉部特徵不同，兩張臉卻要被認出是同一個人。\n・光線：夕陽逆光會改變臉部明暗與膚色，既要融入場景，又不能讓輪廓走樣。\n・連戲：服裝、背包、籃框、落日與落葉都要固定，只讓人物姿態改變，兩個鏡頭才能剪進同一場戲。\n・取捨：這些條件必須在同一張圖裡同時成立，只要一項跑掉就得重來，迭代 15 次以上才定稿。\n\n【4｜剪接與畫面後製】\n・前半段：我訂出劇情順序、聲音要求和「不得更動角色、戰甲、武器與異獸」的限制，把 8 支片段交給 Claude Code 剪接。\n・後半段：我用 CapCut 剪輯戰鬥片段並調整速度，再接成完整影片。\n・Claude Code 撰寫影像處理程式，統一前後色調、補上中間影格，並用刀光、水浪與水環轉場銜接鏡頭。\n・命中瞬間加入衝擊波、短暫慢動作與鏡頭震動。\n・我看片時發現長槍生成的片段有變形，改由後製特效重新呈現凝結成形的過程。\n\n【我與 AI 的分工】\n・我：故事與世界觀、首尾幀構想、素材生成、戰鬥段剪輯、角色一致性把關、音效取捨、逐版看片與最終驗收。\n・GPT：角色、異獸、場景設定圖，以及首尾幀圖片。\n・Google Flow：依首尾幀生成影片片段與原聲。\n・Claude Code：前半段剪接、影像後製與音效處理。",
+    "tools": [
+      "ChatGPT",
+      "Google Flow",
+      "CapCut",
+      "Claude Code"
+    ],
+    "coverImage": "works/constellation-aquarius-film/cover.jpg",
+    "preview": [
+      {
+        "type": "video",
+        "src": "works/constellation-aquarius-film/film.mp4",
+        "duration": "1:00",
+        "caption": "完整影片（約 1 分鐘，有聲音）",
+        "poster": "works/constellation-aquarius-film/cover.jpg"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/face-side.jpg",
+        "alt": "主角在夕陽下的荒廢籃球場回望鏡頭",
+        "caption": "角色一致性 1：回望鏡頭\n難點：身體背對、頭部轉回鏡頭，臉部有一側被遮住，模型得自行推算五官，最容易變成另一個人。\n控制重點：眉眼、鼻樑、鬍渣與髮型輪廓，都要對得上正面的臉。"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/face-front.jpg",
+        "alt": "主角在夕陽下的荒廢籃球場正面近景",
+        "caption": "角色一致性 2：正面鏡頭\n難點：五官完全露出，比例稍有偏差就看得出來；夕陽的明暗與暖色，也會改變臉部輪廓和膚色。\n控制重點：人物換了角度，服裝、籃框、落日與落葉的位置仍要和回望鏡頭連戲。"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/first-last-frames.jpg",
+        "alt": "兩組鏡頭的首幀、生成過程與尾幀對照",
+        "caption": "首尾幀對照：左為 GPT 生成的首幀，中為 Google Flow 生成的動態，右為 GPT 生成的尾幀"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/armor.jpg",
+        "alt": "水瓶座戰士身穿深藍戰甲、手持長槍，站在夕陽下的荒廢籃球場",
+        "caption": "戰甲覺醒與長槍召喚"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/beast.jpg",
+        "alt": "異獸從廢墟中走出，背後是橘紅夕陽",
+        "caption": "異獸登場"
+      }
+    ],
+    "completedAt": "2026-12-28",
+    "notice": "影片中的人物、異獸與場景皆為 AI 生成畫面。"
+  },
+  {
     "id": "ririsheng-street-site",
     "featured": true,
     "title": "日日省：超能商店街",
@@ -55,37 +143,6 @@ window.PORTFOLIO_WORKS = [
     ],
     "completedAt": "2026-12-16 ~ 2026-12-24",
     "notice": "日日省為個人模擬經營的品牌；網站中的店家、訂單與數字皆為示範內容。"
-  },
-  {
-    "id": "uiux-showcase-orbit",
-    "featured": true,
-    "title": "UI／UX 精選：太空貓星系",
-    "category": "product-uiux",
-    "summary": "會看著游標、換動作的太空貓，帶你進入六個作品世界。以原生 CSS 與 JavaScript 做出 2.5D 互動，不靠動畫函式庫。",
-    "description": "我把 6 個可操作的網頁作品收進一個太空主題的精選頁，讓入口本身也能展現互動設計。\n\n【1｜互動與動畫技術】\n・視線追蹤：計算游標與太空貓的相對位置，讓牠跟著游標轉向。\n・六個世界：移到不同星球，天空色調和太空貓動作一起切換；手機改用左右滑動。\n・星球軌道：以 CSS offset-path 讓星球沿橢圓軌道繞行，並從作品截圖後方穿過，做出前後景深。\n・頁內預覽：不離開頁面就能放大看作品，關閉後回到原本位置。\n\n【2｜我怎麼分配 AI】\n・我：決定太空貓與六個世界的方向，撰寫需求與驗收條件，挑選方案並確認每次修改。\n・Claude Code：完成第一版頁面、作品內容與截圖整理。\n・GPT-6.3 Astra：Astra 推出後，我請它接手整頁風格改版與互動特效，測試它的實作能力。\n・交接文件先寫清楚不能改的內容、特效的正確行為和手機操作方式，再請另一個 AI 接手。\n\n【3｜效能與無障礙】\n動畫離開畫面就停止；偵測到省流量或較低階的裝置會改用精簡效果；星球轉動可以暫停，也支援鍵盤操作與「減少動態」設定。\n\n【4｜收錄作品】\n一煎鍾情、Lucky Life 第一與第二階段、銷售與庫存儀表板、鍋貼排班系統、AI 實戰作品集。每件都附 UI 設計重點、我的角色與 AI 協作方式。",
-    "badge": "課外延伸作品",
-    "tools": [
-      "Claude Code",
-      "GPT-6.3 Astra",
-      "CSS 動畫",
-      "JavaScript",
-      "GitHub Pages"
-    ],
-    "coverImage": "works/uiux-showcase-orbit/cover.jpg",
-    "preview": [
-      {
-        "type": "image",
-        "src": "works/uiux-showcase-orbit/cover.jpg",
-        "alt": "UI／UX 作品精選首頁：太空貓與六顆作品星球"
-      }
-    ],
-    "links": [
-      {
-        "label": "開啟作品精選",
-        "url": "https://bhkisi999-tw.github.io/AI-Portfolio/showcase/"
-      }
-    ],
-    "completedAt": "2026-12-20"
   },
   {
     "id": "ririsheng-films",
@@ -861,47 +918,5 @@ window.PORTFOLIO_WORKS = [
     ],
     "links": [],
     "completedAt": "2026-12-09"
-  },
-  {
-    "id": "constellation-aquarius-film",
-    "title": "CONSTELLATION：水瓶座覺醒",
-    "category": "brand-content",
-    "summary": "約 1 分鐘的電玩風格科幻動作短片：從穿越科技門、水瓶座戰甲覺醒，到召喚水蛇迎戰巨獸。",
-    "description": "《CONSTELLATION》是我構思的星座戰士短片系列，第一部是水瓶座覺醒篇。主角推開科技門，走進荒廢的籃球場，握碎星座水晶球、披上戰甲，手持長槍迎戰異獸。成片約 1 分鐘（1920×1080、30 fps），沒有字幕與配樂，以畫面和音效說故事。\n\n【1｜素材與剪輯】影片片段用 Google Flow 生成。前半段提供 8 支片段，訂出劇情順序、聲音要求和「不得更動角色、戰甲、武器與異獸」的限制，交給 Claude Code 剪接；後半段戰鬥由我用 CapCut 把多支 4 秒片段剪輯、加速，再接成完整影片。\n\n【2｜畫面後製】由 Claude Code 撰寫影像處理程式完成：\n・統一前後兩段的色調，維持青藍能量與橘紅夕陽的對比。\n・用刀光、水浪與水環轉場銜接鏡頭。\n・補上中間影格，減少加速造成的停頓。\n・命中瞬間加入衝擊波、短暫慢動作與鏡頭震動。\n・我看片時發現長槍生成的片段有變形，改由後製特效重新呈現凝結成形的過程。\n\n【3｜聲音：試過再取捨】\n・長槍聲：第一版像音階、不夠沉重，改做三種重鋼聲比較，選定最厚重的一種，並補上異獸腳步聲。\n・戰鬥聲：試過整段用程式合成，聽起來像鼓聲；再做三種鋼鐵聲仍不滿意，最後改回 Google Flow 原聲。\n・水蛇登場：原聲裡的狼叫不合畫面，換成蛇的嘶聲，再用影片其他鏡頭的水聲補上水柱匯集的聲音。\n\n【我負責的部分】故事與世界觀構想、素材生成、戰鬥段剪輯、音效方向的挑選與取捨，以及逐版看片、提出修改和最終驗收。",
-    "tools": [
-      "Google Flow",
-      "CapCut",
-      "Claude Code"
-    ],
-    "coverImage": "works/constellation-aquarius-film/cover.jpg",
-    "preview": [
-      {
-        "type": "video",
-        "src": "works/constellation-aquarius-film/film.mp4",
-        "duration": "1:00",
-        "caption": "完整影片（約 1 分鐘，有聲音）",
-        "poster": "works/constellation-aquarius-film/cover.jpg"
-      },
-      {
-        "type": "image",
-        "src": "works/constellation-aquarius-film/armor.jpg",
-        "alt": "水瓶座戰士身穿深藍戰甲、手持長槍，站在夕陽下的荒廢籃球場",
-        "caption": "戰甲覺醒與長槍召喚"
-      },
-      {
-        "type": "image",
-        "src": "works/constellation-aquarius-film/beast.jpg",
-        "alt": "異獸從廢墟中走出，背後是橘紅夕陽",
-        "caption": "異獸登場"
-      },
-      {
-        "type": "image",
-        "src": "works/constellation-aquarius-film/battle.jpg",
-        "alt": "戰士背對鏡頭，與張口怒吼的熔岩巨獸對峙",
-        "caption": "與巨獸對峙"
-      }
-    ],
-    "completedAt": "2026-12-28",
-    "notice": "影片中的人物、異獸與場景皆為 AI 生成畫面。"
   }
 ];

@@ -939,6 +939,8 @@ html.vt-run .modal[open] { animation: none; }
 
 /* 精選作品：沿用精選能力卡的全息外框（.skill--holo），裡面放作品卡內容 */
 .work-feature[hidden], #work-feature-head[hidden] { display: none; }
+/* 精選固定最多兩欄（目前 4 件＝兩排各兩張），窄螢幕自動變一欄 */
+.skill-grid.work-feature { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(330px, 34%)), 1fr)); }
 .skill-grid--feature.work-feature > li.skill--holo { padding: 0; display: flex; }
 .pick { display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .pick .card__media { display: block; margin: 14px 14px 0; border: 0; border-radius: 6px; }

@@ -861,5 +861,47 @@ window.PORTFOLIO_WORKS = [
     ],
     "links": [],
     "completedAt": "2026-12-09"
+  },
+  {
+    "id": "constellation-aquarius-film",
+    "title": "CONSTELLATION：水瓶座覺醒",
+    "category": "brand-content",
+    "summary": "約 1 分鐘的電玩風格科幻動作短片：從穿越科技門、水瓶座戰甲覺醒，到召喚水蛇迎戰巨獸。",
+    "description": "《CONSTELLATION》是我構思的星座戰士短片系列，第一部是水瓶座覺醒篇。主角推開科技門，走進荒廢的籃球場，握碎星座水晶球、披上戰甲，手持長槍迎戰異獸。成片約 1 分鐘（1920×1080、30 fps），沒有字幕與配樂，以畫面和音效說故事。\n\n【1｜素材與剪輯】影片片段用 Google Flow 生成。前半段提供 8 支片段，訂出劇情順序、聲音要求和「不得更動角色、戰甲、武器與異獸」的限制，交給 Claude Code 剪接；後半段戰鬥由我用 CapCut 把多支 4 秒片段剪輯、加速，再接成完整影片。\n\n【2｜畫面後製】由 Claude Code 撰寫影像處理程式完成：\n・統一前後兩段的色調，維持青藍能量與橘紅夕陽的對比。\n・用刀光、水浪與水環轉場銜接鏡頭。\n・補上中間影格，減少加速造成的停頓。\n・命中瞬間加入衝擊波、短暫慢動作與鏡頭震動。\n・我看片時發現長槍生成的片段有變形，改由後製特效重新呈現凝結成形的過程。\n\n【3｜聲音：試過再取捨】\n・長槍聲：第一版像音階、不夠沉重，改做三種重鋼聲比較，選定最厚重的一種，並補上異獸腳步聲。\n・戰鬥聲：試過整段用程式合成，聽起來像鼓聲；再做三種鋼鐵聲仍不滿意，最後改回 Google Flow 原聲。\n・水蛇登場：原聲裡的狼叫不合畫面，換成蛇的嘶聲，再用影片其他鏡頭的水聲補上水柱匯集的聲音。\n\n【我負責的部分】故事與世界觀構想、素材生成、戰鬥段剪輯、音效方向的挑選與取捨，以及逐版看片、提出修改和最終驗收。",
+    "tools": [
+      "Google Flow",
+      "CapCut",
+      "Claude Code"
+    ],
+    "coverImage": "works/constellation-aquarius-film/cover.jpg",
+    "preview": [
+      {
+        "type": "video",
+        "src": "works/constellation-aquarius-film/film.mp4",
+        "duration": "1:00",
+        "caption": "完整影片（約 1 分鐘，有聲音）",
+        "poster": "works/constellation-aquarius-film/cover.jpg"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/armor.jpg",
+        "alt": "水瓶座戰士身穿深藍戰甲、手持長槍，站在夕陽下的荒廢籃球場",
+        "caption": "戰甲覺醒與長槍召喚"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/beast.jpg",
+        "alt": "異獸從廢墟中走出，背後是橘紅夕陽",
+        "caption": "異獸登場"
+      },
+      {
+        "type": "image",
+        "src": "works/constellation-aquarius-film/battle.jpg",
+        "alt": "戰士背對鏡頭，與張口怒吼的熔岩巨獸對峙",
+        "caption": "與巨獸對峙"
+      }
+    ],
+    "completedAt": "2026-12-28",
+    "notice": "影片中的人物、異獸與場景皆為 AI 生成畫面。"
   }
 ];

@@ -133,7 +133,8 @@ window.PORTFOLIO_CAPABILITIES = [
       { "work": "jinyuanbao-year-end-party-2026", "note": "尾牙企畫" },
       { "work": "dumpling-shop-startup-pitch", "note": "募資提案" },
       { "work": "wasen-izakaya-brand", "note": "和煎品牌" },
-      { "work": "lixianchong-product-ad", "note": "理線充短影音" }
+      { "work": "lixianchong-product-ad", "note": "理線充短影音" },
+      { "work": "constellation-aquarius-film", "note": "水瓶座覺醒短片" }
     ]
   },
   {

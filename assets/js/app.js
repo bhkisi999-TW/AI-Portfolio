@@ -31,7 +31,15 @@
 
   function tidyLine(line) {
     var frag = document.createDocumentFragment();
-    var add = function (t, cls) { if (t) frag.appendChild(cls ? el("span", { class: cls }, [t]) : document.createTextNode(t)); };
+    // 詞組用 inline-block（.clause／.tail）包起來，前後的空白要留在外面才不會被吃掉
+    var add = function (t, cls) {
+      if (!t) return;
+      if (!cls) { frag.appendChild(document.createTextNode(t)); return; }
+      var m = t.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      if (m[1]) frag.appendChild(document.createTextNode(m[1]));
+      if (m[2]) frag.appendChild(el("span", { class: cls }, [m[2]]));
+      if (m[3]) frag.appendChild(document.createTextNode(m[3]));
+    };
     var parts = line.match(/[^，。；：！？]*[，。；：！？]+[」』）》】]*|[^，。；：！？]+$/g) || [line];
     // 最後一句太短就併進前一句
     while (parts.length > 1 && textWidth(parts[parts.length - 1]) < 5) parts.push(parts.splice(-2).join(""));
@@ -39,6 +47,11 @@
       if (textWidth(part) <= 12) { add(part, "clause"); return; }
       var ws = [];
       part.match(/[^、]*、|[^、]+$/g).forEach(function (piece) { ws = ws.concat(textWidth(piece) <= 9 ? [piece] : splitWords(piece)); });
+      // 右括號、標點、百分號跟著前一組走，不會單獨跑到行首
+      ws = ws.reduce(function (a, x) {
+        if (a.length && /^[，。；：！？、」』）》】…％%／/.,)\]]/.test(x)) a[a.length - 1] += x; else a.push(x);
+        return a;
+      }, []);
       var tail = "";
       if (i === parts.length - 1) while (ws.length && textWidth(tail) < 5) tail = ws.pop() + tail;
       ws.forEach(function (x) { add(x, x.length > 1 ? "tail" : ""); });
@@ -653,7 +666,7 @@
     state.work = w;
     updateNav();
     if (isNav) {
-      $(".modal__panel", $("#modal")).scrollTop = 0;
+      resetPanelScroll();
       state.shot = null;
       return;
     }
@@ -694,7 +707,7 @@
     });
   }
 
-  /* ---------- 作品詳情：上一件／下一件（左右鍵、兩側箭頭、手機滑動；首尾相連） ---------- */
+  /* ---------- 作品詳情：上一件／下一件（左右鍵、兩側箭頭；首尾相連） ---------- */
   // 順序跟著目前的分類篩選；若這件作品不在篩選結果裡（例如從其他區塊開啟），就用全部作品
   function navList() {
     var shown = state.data.works.filter(function (w) { return state.filter === "all" || w.category === state.filter; });
@@ -716,13 +729,28 @@
     count.appendChild(el("span", { class: "sr-only", text: "：" + state.work.title }));
   }
 
+  // 換作品後回到最上方。iPhone 手指滑完還有慣性，直接設 scrollTop 會被慣性蓋掉，
+  // 停在新內容範圍外而整片空白；先關掉捲動讓慣性停下，歸零後再打開。
+  function resetPanelScroll() {
+    var panel = $(".modal__panel", $("#modal"));
+    panel.style.overflow = "hidden";
+    void panel.offsetHeight; // 立即套用
+    panel.scrollTop = 0;
+    panel.scrollLeft = 0;
+    setTimeout(function () {
+      panel.style.overflow = "";
+      panel.scrollTop = 0;
+      panel.scrollLeft = 0;
+    }, 50);
+  }
+
   function stepWork(delta) {
     if (!$("#modal").open) return;
     var list = navList(), n = list.length;
     if (n < 2) return;
     var i = Math.max(0, list.indexOf(state.work));
     openWork(list[(i + delta + n) % n], null, { nav: true });
-    // 用滑鼠點箭頭時，焦點留在箭頭；用鍵盤或滑動時，焦點回到關閉鈕，避免焦點掉在被換掉的內容裡
+    // 用滑鼠點箭頭時，焦點留在箭頭；用鍵盤時，焦點回到關閉鈕，避免焦點掉在被換掉的內容裡
     var a = document.activeElement;
     if (!a || !a.closest || !a.closest("#modal-nav")) $("#modal-close").focus();
   }
@@ -807,20 +835,7 @@
       e.preventDefault();
       stepWork(e.key === "ArrowLeft" ? -1 : 1);
     });
-    // 手機：在視窗內明顯地左右滑動就切換（影片、音訊上的滑動不算）
-    var swipe = null, panel = $(".modal__panel", modal);
-    panel.addEventListener("touchstart", function (e) {
-      var t = e.touches[0];
-      swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, target: e.target } : null;
-    }, { passive: true });
-    panel.addEventListener("touchend", function (e) {
-      var s = swipe; swipe = null;
-      if (!s || !e.changedTouches.length) return;
-      if (s.target.closest && s.target.closest("video, audio, iframe, input, textarea, select")) return;
-      var dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
-      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
-      stepWork(dx < 0 ? 1 : -1);
-    }, { passive: true });
+    // 手機左右滑動不換作品（容易誤觸），只用底部的左右箭頭切換
     // 點擊背景關閉
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     // Esc 關閉也走同一個轉場

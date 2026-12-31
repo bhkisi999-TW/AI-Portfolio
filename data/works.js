@@ -25,6 +25,69 @@
  */
 window.PORTFOLIO_WORKS = [
   {
+    "id": "personal-ai-studio",
+    "featured": true,
+    "title": "我的 AI 工作室：讓多個 AI 分工、互相檢查",
+    "category": "ai-agent-workflow",
+    "summary": "把常用的 AI 整理成一個小團隊：共用一份工作手冊，依任務分派，做的和檢查的分開，出過的錯寫成規則。",
+    "description": "【1｜想解決什麼】\n同時使用好幾個 AI，會遇到三個麻煩：每次換對話都要重新交代、不同 AI 的做法不一致、AI 說做好了卻有遺漏。我把這些經驗整理成一套固定的工作方式，讓不同的 AI 進來都先讀同一份手冊。\n\n【2｜怎麼運作】\n・共用手冊：寫明做事規則、哪些事要先問我、檔案放在哪裡。\n・依任務讀資料：先看手冊，再讀這次需要的規則、決策和錯誤紀錄，不用每次全部重講。\n・分工：Claude 負責統籌、寫程式和驗收；GPT 負責文案和創意；Gemini 負責市調和資料整理。\n・分級：簡單的整理用輕量模型，困難的架構設計才用高階模型，避免浪費額度。\n・交接：換對話或換 AI 時，用交接檔寫清楚做到哪裡、還剩什麼。\n・監工頁：在同一個介面查看各個 AI 正在做什麼、用哪個模型、用量多少，也能查每個角色的職責和使用時機。\n\n【3｜怎麼控制品質】\n・做的和檢查的分開：成品交給另一個 AI 驗收，每一條都要有證據。\n・退回只重做一次：還是沒過就停下來，由我決定。\n・大事先問：刪除檔案、對外發布、寄信、花錢，都要先經過我同意。\n・錯誤變成規則：例如曾經一次排入太多圖片，耗掉大量額度，之後就改成「先做兩三個樣本，確認後才擴大」。\n\n【4｜我的角色】\n我負責設計 AI 團隊的工作方式，並為結果把關：\n・定分工規則：哪類工作交給哪個 AI、用哪一級的模型。\n・設關卡：劃清哪些事 AI 可以直接做，哪些必須先問我。\n・訂驗收原則：做的和檢查的分開，每一條都要有證據。\n・改流程：在實際使用中找出問題，要求修正，並要求把教訓寫成之後的規則。\n手冊、技能和程式由 AI 協助撰寫，我負責確認和取捨。\n\n【5｜目前的範圍】\n這是我個人使用的工作環境，不是商業產品。部分功能只能在我的電腦上使用，重要決定仍由我確認。",
+    "badge": "課外延伸作品",
+    "notice": "個人使用的工作環境，由 AI 協助建立。前兩張為實際畫面，其餘為重新繪製的示意圖，人像為 AI 生成；不含金鑰與內部紀錄。",
+    "tools": [
+      "Claude Code",
+      "ChatGPT Codex",
+      "Gemini API",
+      "GitHub"
+    ],
+    "coverImage": "works/personal-ai-studio/cover-roles.jpg",
+    "previewStyle": "spotlight",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/roles.jpg",
+        "alt": "AI 工作室監工頁的角色畫面：總管分派給規劃、找資料、製作、驗收四個角色",
+        "caption": "① 角色頁：總管接任務，分派給規劃、找資料、製作、驗收四個角色"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/monitor-working.jpg",
+        "alt": "監工頁：Claude Code、ChatGPT Codex、Gemini 同時處理各自的任務",
+        "caption": "② 監工頁：三個 AI 同時工作，看得到任務、模型和用量"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/architecture.jpg",
+        "alt": "AI 工作室架構：共用手冊、三個 AI 分工、另一個 AI 驗收",
+        "caption": "③ 整體架構：所有 AI 先讀同一份手冊，再依任務分工"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/workflow-me.jpg",
+        "alt": "工作流程七步驟：由我提出需求、最後由我確認，中間交給 AI 製作與驗收，沒過就退回重做",
+        "caption": "④ 一件工作從需求到確認，沒過驗收就退回"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/roles-and-levels.jpg",
+        "alt": "輕、中、重三個等級各自適合的工作",
+        "caption": "⑤ 依工作難度分級，避免浪費額度"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/guardrails.jpg",
+        "alt": "AI 可以直接做的事，和必須先詢問的事",
+        "caption": "⑥ 小事直接做，不能輕易復原的事先問"
+      },
+      {
+        "type": "image",
+        "src": "works/personal-ai-studio/mistake-to-rule.jpg",
+        "alt": "三個實際錯誤和對應的規則",
+        "caption": "⑦ 三個實際發生過的錯，和之後的做法"
+      }
+    ],
+    "completedAt": "2026-12-12 ~ 2026-12-29"
+  },
+  {
     "id": "uiux-showcase-orbit",
     "featured": true,
     "title": "UI／UX 精選：太空貓星系",

@@ -540,7 +540,8 @@
 
   function renderPreview(items, w) {
     if (!items.length) return null;
-    var wrap = el("div", { class: "preview" });
+    // previewStyle: "spotlight"：深色底加亮框，給本身偏灰暗、會和模糊背景混在一起的圖用
+    var wrap = el("div", { class: "preview" + (w.previewStyle === "spotlight" ? " preview--spotlight" : "") });
     items.forEach(function (it, i) {
       var type = it.type || "image";
       var cap = hasText(it.caption) ? el("figcaption", { text: it.caption }) : null;
